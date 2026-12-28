@@ -83,3 +83,4 @@ scraper reports "No materials found" and writes nothing.
 - `PQY/` is a git repository — do not rename/move/delete files inside it;
   use copy (`cp`) when bringing content into subject folders.
 - `index.html` is a generated snapshot, not source.
+
