@@ -10,3 +10,6 @@ __pycache__/
 
 # Python
 *.pyc
+
+# PQY is a separate private repo (not part of this published site)
+PQY/
