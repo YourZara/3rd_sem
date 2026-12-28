@@ -1,0 +1,3 @@
+[submodule "PQY"]
+	path = PQY
+	url = https://github.com/YourZara/PQY.git

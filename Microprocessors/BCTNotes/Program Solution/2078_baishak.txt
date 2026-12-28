@@ -1,0 +1,72 @@
+;2078 baishak
+;mul 2 single dighit number entered by user   
+
+.model small
+.stack 100
+.data
+st db 'enter num1:$'
+stx db 'enter num2:$'
+num1 db ?
+num2 db ?  
+pi dw ?
+pd db 'product is:$'
+.code
+main proc far
+    mov ax,@data
+    mov ds,ax
+    
+    mov ah,09h
+    lea dx,st
+    int 21h
+    mov ah,01h
+    int 21h 
+    sub al,30h
+    mov num1,al
+    
+    mov ah,02h
+    mov dl,0ah
+    int 21h
+    mov dl,0dh
+    int 21h
+    
+    mov ah,09h
+    lea dx,stx
+    int 21h 
+    mov ah,01h
+    int 21h
+    sub al,30h 
+    mov num2,al
+    
+    mov ah,02h
+    mov dl,0ah
+    int 21h
+    mov dl,0dh
+    int 21h
+    
+   
+    mov ah,00h
+    mov al,num1
+    mul num2
+   
+   
+    mov bx,10
+    mov cx,00h
+   l1: mov dx,00h
+    div bx
+    add dl,30h
+    inc cx
+    push dx
+    cmp ax,00h
+    jne l1 
+   l2: pop dx
+    mov ah,02h
+    int 21h
+    loop l2
+    
+     mov ax,4c00h
+    int 21h
+    
+    main endp
+end main
+
+

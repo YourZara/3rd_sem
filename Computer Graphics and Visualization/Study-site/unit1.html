@@ -1,0 +1,1791 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 1 — Introduction and Application | CGV Companion (ENCT 201)</title>
+<meta name="description" content="Complete Unit 1 of IOE ENCT 201 Computer Graphics and Visualization: history, raster and random scan displays, frame buffers, flat panels, 3D devices, graphics software and APIs, 2D/3D viewing pipelines, applications, solved numericals and real past questions.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Ccircle cx='11' cy='12' r='4' fill='%2306b6d4'/%3E%3Cpath d='M6 26 L16 15 L26 26 Z' fill='%23fff' opacity='.9'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f6f7fb; --surface:#ffffff; --surface-2:#eef1f8; --text:#12161f; --muted:#5a6478;
+  --brand:#4f46e5; --brand-2:#0891b2; --brand-soft:#eef0ff; --border:#e2e7f0;
+  --ok:#0f9d58; --warn:#b45309; --danger:#b91c1c;
+  --shadow:0 1px 2px rgba(16,24,40,.05),0 8px 24px -12px rgba(16,24,40,.18);
+  --radius:16px;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+}
+html[data-theme="dark"]{
+  --bg:#0a0e16; --surface:#111827; --surface-2:#161f30; --text:#e6ebf5; --muted:#9aa6bd;
+  --brand:#8b8cf7; --brand-2:#22d3ee; --brand-soft:#1b1f3a; --border:#222c3f;
+  --ok:#34d399; --warn:#fbbf24; --danger:#f87171;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 18px 40px -20px rgba(0,0,0,.8);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0; font-family:var(--font); color:var(--text); background:var(--bg); line-height:1.7; -webkit-font-smoothing:antialiased}
+a{color:var(--brand); text-decoration:none}
+a:hover{text-decoration:underline}
+img,svg{max-width:100%}
+h1,h2,h3,h4{line-height:1.28; letter-spacing:-.01em; margin:0 0 .45em}
+h1{font-size:clamp(1.7rem,3.2vw,2.5rem)}
+h2{font-size:clamp(1.3rem,2.2vw,1.75rem); padding-top:.2em}
+h3{font-size:1.08rem; margin-top:1.6em}
+h4{font-size:.95rem; margin-top:1.3em; color:var(--muted); text-transform:uppercase; letter-spacing:.06em}
+p{margin:0 0 .95em}
+ul,ol{margin:0 0 1em; padding-left:1.3em}
+li{margin:.28em 0}
+strong{color:var(--text)}
+code{font-family:var(--mono); font-size:.88em; background:var(--surface-2); border:1px solid var(--border); padding:.08em .38em; border-radius:6px}
+kbd{font-family:var(--mono); background:var(--surface); border:1px solid var(--border); border-bottom-width:2px; padding:.05em .4em; border-radius:6px; font-size:.8em}
+.skip{position:absolute; left:-999px; top:0; background:var(--surface); padding:10px 16px; z-index:100}
+.skip:focus{left:0}
+
+/* top bar */
+.topbar{position:sticky; top:0; z-index:60; background:color-mix(in srgb,var(--bg) 85%, transparent); backdrop-filter:saturate(1.4) blur(12px); border-bottom:1px solid var(--border)}
+.topbar .bar{max-width:1280px; margin:0 auto; padding:0 20px; height:62px; display:flex; align-items:center; gap:18px}
+.brand{display:flex; align-items:center; gap:10px; font-weight:800; color:var(--text); letter-spacing:-.02em}
+.brand:hover{text-decoration:none}
+.logo{width:30px; height:30px; border-radius:9px; display:grid; place-items:center; color:#fff; background:linear-gradient(135deg,var(--brand),var(--brand-2)); font-size:.78rem; font-weight:800}
+.brand small{display:block; font-weight:600; color:var(--muted); font-size:.7rem; letter-spacing:.06em; text-transform:uppercase}
+.nav{margin-left:auto; display:flex; align-items:center; gap:4px}
+.nav a{padding:8px 12px; border-radius:10px; color:var(--muted); font-size:.9rem; font-weight:600}
+.nav a:hover{background:var(--surface-2); color:var(--text); text-decoration:none}
+.nav a.active{background:var(--brand-soft); color:var(--brand)}
+.iconbtn{border:1px solid var(--border); background:var(--surface); color:var(--text); width:38px; height:38px; border-radius:11px; display:grid; place-items:center; cursor:pointer; font-size:1rem}
+.iconbtn:hover{border-color:var(--brand); color:var(--brand)}
+@media(max-width:720px){ .nav a.m-hide{display:none} }
+#progress{position:fixed; top:0; left:0; height:3px; width:0; background:linear-gradient(90deg,var(--brand),var(--brand-2)); z-index:70}
+
+/* shell */
+.shell{max-width:1280px; margin:0 auto; padding:0 20px; display:grid; grid-template-columns:286px minmax(0,1fr); gap:38px; align-items:start}
+aside.toc{position:sticky; top:78px; max-height:calc(100vh - 100px); overflow:auto; padding:22px 0 40px}
+.tocbox{border:1px solid var(--border); background:var(--surface); border-radius:14px; padding:6px 6px 10px; box-shadow:var(--shadow)}
+.tocbox summary{cursor:pointer; font-weight:800; font-size:.8rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); padding:10px 12px; list-style:none}
+.tocbox summary::-webkit-details-marker{display:none}
+.tocbox summary::after{content:" ▾"; color:var(--muted)}
+.tocbox[open] summary::after{content:" ▴"}
+.toc nav{display:flex; flex-direction:column; gap:1px; padding:0 4px}
+.toc a{display:block; padding:7px 10px; border-radius:8px; color:var(--muted); font-size:.855rem; font-weight:600; border-left:2px solid transparent}
+.toc a:hover{background:var(--surface-2); color:var(--text); text-decoration:none}
+.toc a.active{color:var(--brand); background:var(--brand-soft); border-left-color:var(--brand)}
+.toc .grp{padding:12px 10px 4px; font-size:.7rem; font-weight:800; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); opacity:.75}
+.toc .sub{padding-left:22px; font-size:.82rem}
+@media(max-width:1040px){
+  .shell{grid-template-columns:1fr; gap:0}
+  aside.toc{position:static; max-height:none; padding:18px 0 0}
+  .toc nav{max-height:none}
+}
+main{padding:26px 0 90px; min-width:0; max-width:900px}
+section{scroll-margin-top:84px; margin-bottom:44px}
+.lead{font-size:1.05rem; color:var(--muted)}
+.crumb{font-size:.8rem; color:var(--muted); margin-bottom:14px}
+.crumb a{color:var(--muted)}
+.title-meta{display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 22px}
+.pill{font-size:.76rem; font-weight:700; padding:5px 10px; border-radius:999px; background:var(--surface); border:1px solid var(--border); color:var(--muted)}
+.pill b{color:var(--text)}
+.pill.exam{background:color-mix(in srgb,var(--warn) 14%, transparent); border-color:color-mix(in srgb,var(--warn) 35%, transparent); color:var(--warn)}
+
+/* blocks */
+.card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:20px 22px; box-shadow:var(--shadow); margin:20px 0}
+.card h3:first-child{margin-top:0}
+.note{border-left:4px solid var(--brand); background:var(--brand-soft); padding:14px 18px; border-radius:0 12px 12px 0; margin:20px 0}
+.note p:last-child, .note ul:last-child{margin-bottom:0}
+.note.warn{border-color:var(--warn); background:color-mix(in srgb,var(--warn) 10%, transparent)}
+.note.ok{border-color:var(--ok); background:color-mix(in srgb,var(--ok) 10%, transparent)}
+.note.exam{border-color:var(--danger); background:color-mix(in srgb,var(--danger) 8%, transparent)}
+.note .lbl{font-size:.72rem; font-weight:800; letter-spacing:.09em; text-transform:uppercase; color:var(--brand); display:block; margin-bottom:4px}
+.note.warn .lbl{color:var(--warn)} .note.exam .lbl{color:var(--danger)} .note.ok .lbl{color:var(--ok)}
+
+.table-wrap{overflow-x:auto; border:1px solid var(--border); border-radius:14px; background:var(--surface); margin:18px 0}
+table{border-collapse:collapse; width:100%; font-size:.88rem; min-width:520px}
+th,td{text-align:left; padding:10px 13px; border-bottom:1px solid var(--border); vertical-align:top}
+th{background:var(--surface-2); font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); font-weight:800}
+tr:last-child td{border-bottom:none}
+tbody tr:hover{background:color-mix(in srgb,var(--brand) 3%, transparent)}
+.mono,td.mono{font-family:var(--mono); font-size:.86em}
+.num{text-align:right; font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+.small{font-size:.86rem}
+
+.eq{font-family:var(--mono); background:var(--surface-2); border:1px solid var(--border); border-radius:10px; padding:12px 16px; margin:14px 0; overflow-x:auto; font-size:.92rem; white-space:nowrap}
+.eq em{font-style:normal; color:var(--brand); font-weight:700}
+
+.def{display:grid; grid-template-columns:120px 1fr; gap:6px 16px; font-size:.92rem; margin:14px 0}
+.def dt{font-weight:700; color:var(--muted); font-size:.82rem; text-transform:uppercase; letter-spacing:.04em; padding-top:.25em}
+.def dd{margin:0}
+
+.fig{margin:20px 0; padding:16px; background:var(--surface); border:1px solid var(--border); border-radius:14px}
+.fig figcaption{font-size:.8rem; color:var(--muted); margin-top:10px; text-align:center}
+.fig svg{display:block; margin:0 auto}
+
+.grid2{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin:18px 0}
+.grid3{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin:18px 0}
+@media(max-width:760px){ .grid2,.grid3{grid-template-columns:1fr} }
+.mini{background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:14px 16px}
+.mini h4{margin:0 0 6px; font-size:.82rem}
+.mini p{margin:0; font-size:.86rem; color:var(--muted)}
+.kv{font-size:.9rem}
+.kv b{display:block; font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--muted)}
+
+/* question cards */
+.q{background:var(--surface); border:1px solid var(--border); border-left:4px solid var(--brand); border-radius:0 14px 14px 0; padding:18px 20px; margin:18px 0; box-shadow:var(--shadow)}
+.q-head{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:8px}
+.q-src{font-size:.74rem; font-weight:800; letter-spacing:.05em; text-transform:uppercase; color:var(--muted)}
+.q-marks{margin-left:auto; font-size:.75rem; font-weight:800; color:var(--brand); background:var(--brand-soft); padding:3px 9px; border-radius:999px; white-space:nowrap}
+.q p{margin:0 0 .6em}
+.q ol,.q ul{margin:.4em 0 .6em}
+details.ans{margin-top:10px; border-top:1px dashed var(--border); padding-top:10px}
+details.ans summary{cursor:pointer; font-weight:700; font-size:.86rem; color:var(--brand); list-style:none; display:flex; align-items:center; gap:7px}
+details.ans summary::-webkit-details-marker{display:none}
+details.ans summary::before{content:"▶"; font-size:.62rem; transition:transform .15s ease; display:inline-block}
+details.ans[open] summary::before{transform:rotate(90deg)}
+details.ans .body{padding-top:10px; font-size:.94rem}
+.answer-ui{margin:6px 0 18px; display:flex; gap:8px; flex-wrap:wrap}
+.btn{display:inline-flex; align-items:center; gap:8px; padding:10px 16px; border-radius:11px; font-weight:700; font-size:.86rem; border:1px solid var(--border); background:var(--surface); color:var(--text); cursor:pointer}
+.btn:hover{border-color:var(--brand); color:var(--brand); text-decoration:none}
+.btn.primary{background:linear-gradient(135deg,var(--brand),var(--brand-2)); color:#fff; border-color:transparent}
+
+/* formula cards */
+.formula{background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:16px 18px; box-shadow:var(--shadow)}
+.formula h3{margin:0 0 8px; font-size:.95rem; display:flex; justify-content:space-between; gap:10px; align-items:baseline}
+.formula .eq{margin:8px 0; font-size:.85rem; white-space:normal}
+.formula p{font-size:.82rem; color:var(--muted); margin:0}
+
+/* checklist */
+.check{list-style:none; padding:0; margin:16px 0}
+.check li{display:flex; gap:12px; align-items:flex-start; padding:11px 14px; background:var(--surface); border:1px solid var(--border); border-radius:11px; margin-bottom:8px; font-size:.93rem}
+.check input{margin-top:5px; width:17px; height:17px; accent-color:var(--brand); flex:none}
+.check label{cursor:pointer}
+.check li.done label{color:var(--muted); text-decoration:line-through}
+#checkCount{font-weight:800; color:var(--brand)}
+
+/* misc */
+.tag{display:inline-block; font-size:.7rem; font-weight:800; letter-spacing:.04em; text-transform:uppercase; padding:2px 8px; border-radius:999px; background:var(--surface-2); color:var(--muted); border:1px solid var(--border)}
+.tag.new{background:color-mix(in srgb,var(--ok) 14%, transparent); color:var(--ok); border-color:color-mix(in srgb,var(--ok) 35%, transparent)}
+.tag.old{background:color-mix(in srgb,var(--warn) 14%, transparent); color:var(--warn); border-color:color-mix(in srgb,var(--warn) 35%, transparent)}
+hr{border:0; border-top:1px solid var(--border); margin:34px 0}
+footer{border-top:1px solid var(--border); padding:26px 0 50px; color:var(--muted); font-size:.85rem}
+@media print{
+  .topbar,aside.toc,.answer-ui,#progress,.skip{display:none}
+  .shell{display:block; max-width:none}
+  main{max-width:none; padding:0}
+  body{background:#fff}
+  .card,.q,.fig,.formula{box-shadow:none; break-inside:avoid}
+  details.ans{border:0}
+  details.ans:not([open]) > .body{display:block}
+  h2{break-after:avoid}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div id="progress" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="bar">
+    <a class="brand" href="index.html">
+      <span class="logo" aria-hidden="true">CG</span>
+      <span>CGV Companion<small>ENCT 201 · Unit 1</small></span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="unit1.html" class="active">Unit 1</a>
+      <a href="unit2.html" class="m-hide">Unit 2</a>
+      <a href="#pyq" class="m-hide">PYQ</a>
+      <a href="#formula" class="m-hide">Formulas</a>
+      <button class="iconbtn" id="themeBtn" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">◐</button>
+    </nav>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="toc">
+    <details class="tocbox" open>
+      <summary>Contents</summary>
+      <nav aria-label="On this page">
+        <a href="#start">Unit 1 at a glance</a>
+        <div class="grp">1.1 · Foundations</div>
+        <a href="#what">What is computer graphics?</a>
+        <a href="#history">History &amp; milestones</a>
+        <div class="grp">1.2 · Graphic systems</div>
+        <a href="#system">System anatomy</a>
+        <a href="#raster">Raster-scan displays</a>
+        <a href="#framebuffer">Frame buffer &amp; colour depth</a>
+        <a href="#random">Random-scan displays</a>
+        <a href="#compare">Raster vs random</a>
+        <a href="#flat">Flat-panel displays</a>
+        <a href="#threed">3D viewing devices</a>
+        <a href="#coords">Coordinate representations</a>
+        <a href="#standards">Standards, APIs &amp; tools</a>
+        <a href="#opengl">OpenGL essentials</a>
+        <div class="grp">1.3 · Graphics pipeline</div>
+        <a href="#pipeline2d">2D viewing pipeline</a>
+        <a href="#w2v">Window-to-viewport mapping</a>
+        <a href="#pipeline3d">3D viewing pipeline</a>
+        <div class="grp">1.4 · Applications</div>
+        <a href="#apps">Applications</a>
+        <div class="grp">Practice</div>
+        <a href="#numericals">Solved numericals</a>
+        <a href="#pyq">Past questions (new)</a>
+        <a href="#pyq-old">Past questions (old)</a>
+        <a href="#freq">What repeats most</a>
+        <a href="#assignment">Assignment I answers</a>
+        <a href="#formula">Formula sheet</a>
+        <a href="#oneliners">One-liners &amp; viva</a>
+        <a href="#mistakes">Common mistakes</a>
+        <a href="#revise">Final revision checklist</a>
+        <a href="#sources">Sources</a>
+      </nav>
+    </details>
+  </aside>
+
+  <main id="main">
+    <div class="crumb"><a href="index.html">Home</a> / Unit 1</div>
+    <h1>Unit 1 — Introduction and Application</h1>
+    <p class="lead">Four lecture hours that carry the biggest share of repeat questions in this subject. By the end of this page you should be able to define what graphics is, explain how a display actually puts a pixel on screen, do the display-system arithmetic, and walk through both viewing pipelines without notes.</p>
+    <div class="title-meta">
+      <span class="pill"><b>4</b> lecture hours</span>
+      <span class="pill">Syllabus <b>1.1 – 1.4</b></span>
+      <span class="pill exam">Q1 favourite</span>
+      <span class="pill">Last checked <b>Dec 2026</b></span>
+    </div>
+
+    <!-- ================= START ================= -->
+    <section id="start">
+      <h2>Unit 1 at a glance</h2>
+      <div class="card">
+        <h3>What the syllabus asks for</h3>
+        <div class="def">
+          <dt>1.1</dt><dd>History of computer graphics</dd>
+          <dt>1.2</dt><dd>Overview of graphic systems — 1.2.1 video display devices (raster-scan, random-scan, flat panel, 3D viewing devices); 1.2.2 graphics software and tools (coordinate representations, graphics functions, software standards, PHIGS workstations, DirectX, OpenGL, WebGL, Maya, Blender, Unity)</dd>
+          <dt>1.3</dt><dd>Graphics pipeline — 1.3.1 2D viewing pipeline; 1.3.2 3D viewing pipeline</dd>
+          <dt>1.4</dt><dd>Applications in medicine, engineering, art, and augmented/virtual realism</dd>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Five things you must be able to do</h3>
+        <ol>
+          <li><strong>Explain</strong> computer graphics vs image processing vs computer vision, and define pixel, resolution, aspect ratio, bit depth, frame buffer, refresh rate.</li>
+          <li><strong>Describe</strong> raster-scan and random-scan displays, including retrace, interlacing and the role of the video controller.</li>
+          <li><strong>Compute</strong> frame-buffer size, refresh bandwidth, pixel display time, colour depth and aspect-ratio resizes.</li>
+          <li><strong>Draw and explain</strong> the 2D and 3D viewing pipelines, including the window-to-viewport equations.</li>
+          <li><strong>Compare</strong> display types, APIs and tools, and place them in real applications.</li>
+        </ol>
+      </div>
+
+      <div class="note">
+        <span class="lbl">How to use this page</span>
+        <p>Read a section, then close the page and explain it aloud in 60 seconds. If you can't, you haven't learned it — reread only that block. Do the numericals with a pen; do not just read them. Then answer the past questions under time pressure.</p>
+      </div>
+    </section>
+
+    <!-- ================= 1.1 ================= -->
+    <section id="what">
+      <h2>1.1 What is computer graphics?</h2>
+      <p><strong>Computer graphics</strong> is the branch of computing concerned with <em>creating, storing, manipulating and displaying pictures of objects</em> using a computer. The picture may be a 2D drawing, a 3D scene, a chart, an animation or an interactive interface.</p>
+
+      <div class="note">
+        <span class="lbl">Exam-ready definition</span>
+        <p>“Computer graphics is the creation, storage and manipulation of models of objects and their pictures using a computer.” The model is <em>geometric</em> (vertices, edges, surfaces); the picture is <em>pixels</em>. Graphics is the bridge between the two.</p>
+      </div>
+
+      <h3>Graphics is not the same as its neighbours</h3>
+      <p>This trio is asked directly, and it clears up half the confusion in the unit:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Field</th><th>Input</th><th>Output</th><th>Question it answers</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Computer graphics</strong></td><td>Model / description</td><td>Image</td><td>“Given this scene, how do I draw it?”</td></tr>
+            <tr><td><strong>Image processing</strong></td><td>Image</td><td>Image</td><td>“How do I clean up, enhance or transform this picture?”</td></tr>
+            <tr><td><strong>Computer vision</strong></td><td>Image</td><td>Model / description</td><td>“Given this picture, what is in it?”</td></tr>
+            <tr><td><strong>Computer visualization</strong></td><td>Data / abstract information</td><td>Visual representation</td><td>“How do I make this data understandable to a human?”</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note warn">
+        <span class="lbl">Watch the wording</span>
+        <p><strong>Visualization</strong> is not a synonym for graphics. Graphics makes pictures of objects; visualization turns <em>data</em> — numbers, measurements, simulations — into a visual form so patterns become visible. The 2081 Chaitra paper opened with exactly this: <em>“What is computer visualization?”</em></p>
+      </div>
+
+      <h3>The vocabulary the examiner expects</h3>
+      <dl class="def">
+        <dt>Pixel</dt><dd>The smallest addressable element of a raster display — a single point of colour on screen.</dd>
+        <dt>Resolution</dt><dd>Two meanings, keep them apart: (a) <em>total pixels</em> in the display, e.g. 1920 × 1080; (b) <em>pixel density</em>, pixels per unit length (ppi/dpi).</dd>
+        <dt>Aspect ratio</dt><dd>Width ÷ height of a display or image (4:3, 16:9, 21:9). Pixel aspect ratio is the same ratio for a single pixel.</dd>
+        <dt>Bit depth</dt><dd>Bits stored per pixel. <code>n</code> bits give <code>2ⁿ</code> colours (<code>2ⁿ</code> intensity levels for greyscale).</dd>
+        <dt>Frame buffer</dt><dd>Memory holding the intensity/colour of every pixel, read continuously by the display hardware.</dd>
+        <dt>Refresh rate</dt><dd>How many times per second the whole frame is redrawn (Hz). Below roughly 50–60 Hz, flicker becomes visible.</dd>
+        <dt>Persistence</dt><dd>How long a phosphor continues glowing after the beam moves on. Refresh must happen before persistence fades, or the screen flickers.</dd>
+        <dt>Raster</dt><dd>A rectangular grid of pixels, drawn row by row (scan lines).</dd>
+        <dt>Vector</dt><dd>An image stored as mathematical line/curve descriptions, drawn by tracing those paths.</dd>
+      </dl>
+    </section>
+
+    <!-- ================= HISTORY ================= -->
+    <section id="history">
+      <h2>History of computer graphics</h2>
+      <p>History questions are not asking for a list of dates. They are asking for <strong>shifts</strong>: what changed, and why that change mattered. Learn the five eras and one or two milestones inside each.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th style="width:120px">Era</th><th>Milestone</th><th>Why it mattered</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>1940s–50s</strong></td>
+              <td>CRT displays; MIT <strong>Whirlwind</strong> with CRT + light pen; <strong>SAGE</strong> air-defence consoles</td>
+              <td>Output became visible on screen instead of printed. Real-time interaction and light-pen input appeared, driven by defence and radar work.</td>
+            </tr>
+            <tr>
+              <td><strong>1960s</strong></td>
+              <td><strong>Sketchpad</strong> (Ivan Sutherland, MIT, 1963)</td>
+              <td>First interactive drawing program: draw and edit on screen, build objects from lines and geometric constraints. The ancestor of CAD and the graphical user interface.</td>
+            </tr>
+            <tr>
+              <td><strong>1960s</strong></td>
+              <td>Line and clipping algorithms: Bresenham (1962), Cohen–Sutherland (1967)</td>
+              <td>Made drawing on a pixel grid fast and exact — these are still Unit 2's core algorithms.</td>
+            </tr>
+            <tr>
+              <td><strong>1970s</strong></td>
+              <td>3D modelling and shading: Gouraud shading (1971), Phong shading and illumination (1975), texture mapping, z-buffer (1974), the <strong>Utah teapot</strong> (1975)</td>
+              <td>Surfaces could look genuinely three-dimensional. The vocabulary of modern rendering (interpolation, specular highlight, depth buffer) was established.</td>
+            </tr>
+            <tr>
+              <td><strong>1980s</strong></td>
+              <td>Graphics workstations; GKS (ISO, 1985), PHIGS; affordable PCs and frame buffers</td>
+              <td>Graphics left the research lab. Standard APIs made the same program portable; workstations made interactive 3D a professional tool.</td>
+            </tr>
+            <tr>
+              <td><strong>1990s</strong></td>
+              <td><strong>OpenGL</strong> (1992), <strong>Toy Story</strong> (1995), Direct3D, consumer <strong>GPUs</strong></td>
+              <td>Cross-platform hardware-accelerated 3D became normal; a feature-length fully computer-animated film proved the pipeline at production scale.</td>
+            </tr>
+            <tr>
+              <td><strong>2000s</strong></td>
+              <td>Programmable shaders, GPGPU, HD and 3D games</td>
+              <td>The GPU became a general parallel processor, not a fixed-function drawing chip.</td>
+            </tr>
+            <tr>
+              <td><strong>2010s–today</strong></td>
+              <td><strong>WebGL</strong> (2011), mobile GPUs, real-time ray tracing, machine-learning rendering, AR/VR headsets</td>
+              <td>Hardware-accelerated 3D in a browser tab; immersive displays; rendering that mixes rasterisation, ray tracing and learned reconstruction.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note ok">
+        <span class="lbl">Answer skeleton for a 5-mark history question</span>
+        <ol>
+          <li>One line: graphics began as a way to <em>see</em> computation (CRT, Whirlwind, SAGE).</li>
+          <li>Sketchpad 1963: interaction and modelling, not just viewing.</li>
+          <li>1970s: 3D modelling, shading and hidden-surface work.</li>
+          <li>1990s: standards + GPUs + real-time 3D (OpenGL, Toy Story).</li>
+          <li>Today: web, mobile, AR/VR, ray tracing and ML. Close with the constant trade-off — quality vs speed vs power.</li>
+        </ol>
+      </div>
+
+      <div class="note">
+        <span class="lbl">Dates: how much is enough?</span>
+        <p>Name 1963 (Sketchpad), 1975 (Phong / Utah teapot), 1992 (OpenGL), 1995 (Toy Story), 2011 (WebGL). Those five anchor the whole story. Exact years for everything else are not worth memorising.</p>
+      </div>
+    </section>
+
+    <!-- ================= 1.2 SYSTEM ================= -->
+    <section id="system">
+      <h2>1.2 Overview of graphic systems</h2>
+      <p>A graphics system is a pipeline of hardware and software that turns <em>data plus user actions</em> into <em>light on a screen</em>. Every part of it exists to move information one stage closer to the eye.</p>
+
+      <figure class="fig">
+        <svg viewBox="0 0 720 190" role="img" aria-label="Block diagram: input devices, CPU and GPU, memory including frame buffer, video controller, display">
+          <defs>
+            <marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+              <path d="M0,0 L9,4.5 L0,9 z" fill="#6366f1"/>
+            </marker>
+          </defs>
+          <g font-family="system-ui,sans-serif" font-size="12" fill="#334155">
+            <rect x="8" y="52" width="112" height="66" rx="10" fill="#eef0ff" stroke="#6366f1"/>
+            <text x="64" y="78" text-anchor="middle" font-weight="700" fill="#312e81">Input</text>
+            <text x="64" y="95" text-anchor="middle" font-size="10">mouse, tablet</text>
+            <text x="64" y="108" text-anchor="middle" font-size="10">camera, sensors</text>
+
+            <rect x="152" y="42" width="130" height="86" rx="10" fill="#e0f2fe" stroke="#0891b2"/>
+            <text x="217" y="70" text-anchor="middle" font-weight="700" fill="#0e7490">CPU + GPU</text>
+            <text x="217" y="87" text-anchor="middle" font-size="10">application code</text>
+            <text x="217" y="100" text-anchor="middle" font-size="10">graphics API/driver</text>
+            <text x="217" y="113" text-anchor="middle" font-size="10">geometry + shaders</text>
+
+            <rect x="314" y="42" width="120" height="86" rx="10" fill="#fef3c7" stroke="#b45309"/>
+            <text x="374" y="70" text-anchor="middle" font-weight="700" fill="#92400e">Memory</text>
+            <text x="374" y="87" text-anchor="middle" font-size="10">textures, buffers</text>
+            <text x="374" y="100" text-anchor="middle" font-size="10">frame buffer</text>
+            <text x="374" y="113" text-anchor="middle" font-size="10">(pixels)</text>
+
+            <rect x="466" y="52" width="116" height="66" rx="10" fill="#dcfce7" stroke="#0f9d58"/>
+            <text x="524" y="78" text-anchor="middle" font-weight="700" fill="#166534">Video</text>
+            <text x="524" y="93" text-anchor="middle" font-weight="700" fill="#166534">controller</text>
+            <text x="524" y="108" text-anchor="middle" font-size="10">reads buffer, syncs</text>
+
+            <rect x="614" y="52" width="98" height="66" rx="10" fill="#f3e8ff" stroke="#7e22ce"/>
+            <text x="663" y="78" text-anchor="middle" font-weight="700" fill="#6b21a8">Display</text>
+            <text x="663" y="95" text-anchor="middle" font-size="10">monitor, HMD</text>
+
+            <line x1="122" y1="85" x2="148" y2="85" stroke="#6366f1" stroke-width="2" marker-end="url(#ar)"/>
+            <line x1="284" y1="85" x2="310" y2="85" stroke="#6366f1" stroke-width="2" marker-end="url(#ar)"/>
+            <line x1="436" y1="85" x2="462" y2="85" stroke="#6366f1" stroke-width="2" marker-end="url(#ar)"/>
+            <line x1="584" y1="85" x2="610" y2="85" stroke="#6366f1" stroke-width="2" marker-end="url(#ar)"/>
+          </g>
+        </svg>
+        <figcaption>Figure 1 — The graphics system. The frame buffer is the meeting point: the GPU writes pixels into it, the video controller reads them out at the refresh rate.</figcaption>
+      </figure>
+
+      <div class="grid2">
+        <div class="mini">
+          <h4>Hardware</h4>
+          <p>Input devices → processor (CPU + GPU) → memory → video controller → display. The GPU is specialised for many parallel, small calculations (vertices, pixels).</p>
+        </div>
+        <div class="mini">
+          <h4>Software</h4>
+          <p>Data structure + algorithms + graphics API + application program. The API translates “draw a triangle” into commands the driver and GPU understand.</p>
+        </div>
+      </div>
+
+      <h3>1.2.1 Video display devices</h3>
+      <p>Four families are in the syllabus: raster-scan, random-scan, flat panel, and 3D viewing devices. The first two are about <em>how the image is produced</em>; the last two are about <em>the physical panel and the depth illusion</em>.</p>
+
+      <!-- ---------- RASTER ---------- -->
+      <h3 id="raster">Raster-scan displays</h3>
+      <p>A raster-scan display stores the picture as a <strong>grid of pixels</strong> and paints it <strong>line by line</strong>, from top-left to bottom-right, many times per second.</p>
+
+      <h4>The scan process</h4>
+      <ol>
+        <li>The screen is divided into rows and columns of pixels. Each row is a <strong>scan line</strong>; the whole grid is the <strong>raster</strong>.</li>
+        <li>The electron beam sweeps left → right along a scan line, switching intensity on and off to create bright and dark pixels.</li>
+        <li>At the end of the line the beam switches off and jumps back to the start of the next line: <strong>horizontal retrace</strong>.</li>
+        <li>After the last line it returns to the top-left: <strong>vertical retrace</strong>.</li>
+        <li>The whole sequence is the <strong>frame</strong> and repeats at the <strong>refresh rate</strong> (typically 60–144 Hz) so the image does not fade.</li>
+      </ol>
+
+      <figure class="fig">
+        <svg viewBox="0 0 560 300" role="img" aria-label="Raster scan path with horizontal and vertical retrace">
+          <defs>
+            <marker id="ar2" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto">
+              <path d="M0,0 L8,4 L0,8 z" fill="#0891b2"/>
+            </marker>
+            <marker id="ar3" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto">
+              <path d="M0,0 L8,4 L0,8 z" fill="#b45309"/>
+            </marker>
+          </defs>
+          <rect x="40" y="26" width="420" height="240" rx="8" fill="#0f172a"/>
+          <g stroke="#22d3ee" stroke-width="2" marker-end="url(#ar2)">
+            <line x1="56" y1="48" x2="440" y2="48"/>
+            <line x1="56" y1="78" x2="440" y2="78"/>
+            <line x1="56" y1="108" x2="440" y2="108"/>
+            <line x1="56" y1="138" x2="440" y2="138"/>
+            <line x1="56" y1="168" x2="440" y2="168"/>
+            <line x1="56" y1="198" x2="440" y2="198"/>
+            <line x1="56" y1="228" x2="440" y2="228"/>
+          </g>
+          <g stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ar3)" fill="none">
+            <path d="M440 48 L60 78"/>
+            <path d="M440 78 L60 108"/>
+            <path d="M440 108 L60 138"/>
+            <path d="M440 138 L60 168"/>
+            <path d="M440 168 L60 198"/>
+            <path d="M440 198 L60 228"/>
+            <path d="M440 228 L60 258"/>
+          </g>
+          <path d="M448 258 C500 250 500 40 452 34" fill="none" stroke="#f472b6" stroke-width="2" marker-end="url(#ar3)"/>
+          <g font-family="system-ui,sans-serif" font-size="11" fill="#475569">
+            <text x="470" y="150" font-size="10" fill="#be185d">vertical</text>
+            <text x="470" y="164" font-size="10" fill="#be185d">retrace</text>
+            <text x="230" y="286" text-anchor="middle" fill="#0891b2">horizontal retrace (beam off)</text>
+            <text x="40" y="18" font-size="10" fill="#475569">start of frame (0,0)</text>
+          </g>
+        </svg>
+        <figcaption>Figure 2 — Raster scanning. Cyan = visible sweep. Amber dashed = horizontal retrace. Pink = vertical retrace back to the top.</figcaption>
+      </figure>
+
+      <h4>Non-interlaced vs interlaced</h4>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Feature</th><th>Non-interlaced</th><th>Interlaced</th></tr></thead>
+          <tbody>
+            <tr><td>Scan order</td><td>Every line, top to bottom, in one pass</td><td>Two passes: even lines (one field), then odd lines (second field)</td></tr>
+            <tr><td>Frame rate</td><td>Refresh rate = frame rate</td><td>Field rate = 2 × frame rate</td></tr>
+            <tr><td>Flicker</td><td>Low at 60 Hz+</td><td>Reduced for the same bandwidth, but visible on fine detail and fast motion</td></tr>
+            <tr><td>Bandwidth needed</td><td>High</td><td>About half, for the same apparent refresh</td></tr>
+            <tr><td>Typical use</td><td>Modern LCDs/OLEDs (they hold the image, so they don't need interlacing)</td><td>Legacy CRT television and video (PAL/NTSC)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4>What the video controller does</h4>
+      <p>The <strong>video controller</strong> (with its RAMDAC) continuously reads the frame buffer, converts each stored value into the signal that sets beam intensity, and keeps this synchronised with the horizontal/vertical sync signals. On a CRT the beam must be re-driven every refresh; on an LCD the pixel holds its state, but the controller still refreshes the panel to update changes and avoid artefacts.</p>
+
+      <div class="note">
+        <span class="lbl">Why refresh exists</span>
+        <p>CRT phosphor glow decays (persistence). If the beam does not return before the glow fades, the picture flickers. So the frame must be redrawn faster than persistence decays — hence 50/60/120/144 Hz refresh rates.</p>
+      </div>
+
+      <h4>Strengths and weaknesses of raster systems</h4>
+      <div class="grid2">
+        <div class="mini"><h4>Advantages</h4><p>Filled areas, solid surfaces and photographic realism; cheap memory-based hardware; colour and shading are natural; works with any display that has a pixel grid (LCD, OLED, projector).</p></div>
+        <div class="mini"><h4>Limitations</h4><p><strong>Aliasing</strong> — slanted lines and curves become jagged (staircase) because everything snaps to a grid; memory grows with resolution; the resolution is fixed by the hardware.</p></div>
+      </div>
+
+      <!-- ---------- FRAME BUFFER ---------- -->
+      <h3 id="framebuffer">Frame buffer, bitmap and colour depth</h3>
+      <p>The <strong>frame buffer</strong> (refresh buffer) is the memory that stores the picture. Its size is the single most frequently examined calculation in this subject — it opened <em>both</em> new-syllabus papers.</p>
+
+      <div class="eq">Frame buffer size (bits) = X<sub>res</sub> × Y<sub>res</sub> × bits-per-pixel</div>
+      <div class="eq">Size in bytes = bits ÷ 8 &nbsp;&nbsp;·&nbsp;&nbsp; Size in MiB = bytes ÷ 1024²</div>
+      <div class="eq">Refresh bandwidth = frame size in bytes × refresh rate</div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Type</th><th>Bits per pixel</th><th>Stores</th><th>Colours</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Bitmap</strong></td><td>1</td><td>On/off</td><td>2 (monochrome)</td><td>1-bit fax, old mono monitors</td></tr>
+            <tr><td><strong>Pixmap</strong></td><td>4</td><td>Index into a palette</td><td>16</td><td>Early colour GUIs</td></tr>
+            <tr><td><strong>Pixmap</strong></td><td>8</td><td>Index into a 256-colour palette</td><td>256</td><td>GIF-style colour</td></tr>
+            <tr><td><strong>Pixmap</strong></td><td>16</td><td>RGB components (e.g. 5-6-5)</td><td>65,536 (high colour)</td><td>Older LCDs</td></tr>
+            <tr><td><strong>Pixmap</strong></td><td>24</td><td>8 bits each for R, G, B</td><td>16,777,216 (true colour)</td><td>Standard monitors</td></tr>
+            <tr><td><strong>Pixmap</strong></td><td>32</td><td>24-bit colour + 8-bit alpha</td><td>16.7M colours + transparency</td><td>Modern GPUs</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="small muted">A <strong>bitmap</strong> uses one bit per pixel; a <strong>pixmap</strong> uses multiple bits per pixel (the “pix” refers to pixel values, not just pixels). Some textbooks use “bitmap” loosely for both — say “1-bit bitmap vs n-bit pixmap” in the exam to be safe.</p>
+
+      <h4>Quick reference: frame size at common resolutions (MiB)</h4>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Resolution</th><th class="num">8 bpp</th><th class="num">16 bpp</th><th class="num">24 bpp</th><th class="num">32 bpp</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">640 × 480</td><td class="num">0.29</td><td class="num">0.59</td><td class="num">0.88</td><td class="num">1.17</td></tr>
+            <tr><td class="mono">1024 × 768</td><td class="num">0.75</td><td class="num">1.50</td><td class="num">2.25</td><td class="num">3.00</td></tr>
+            <tr><td class="mono">1280 × 1024</td><td class="num">1.25</td><td class="num">2.50</td><td class="num">3.75</td><td class="num">5.00</td></tr>
+            <tr><td class="mono">1920 × 1080</td><td class="num">1.98</td><td class="num">3.96</td><td class="num">5.93</td><td class="num">7.91</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted">1 MiB = 1,024 × 1,024 bytes. If your examiner treats MB as 10⁶ bytes, the decimal values are about 4.9% larger — always write your assumption.</p>
+
+      <!-- ---------- RANDOM ---------- -->
+      <h3 id="random">Random-scan (vector) displays</h3>
+      <p>A random-scan display — also called a <strong>vector display</strong> or calligraphic display — does not scan the whole screen. It draws only the lines and curves that make up the picture, in the order the program supplies them.</p>
+
+      <h4>How it works</h4>
+      <ol>
+        <li>The application stores drawing commands (move to point, draw line to point) in a <strong>display file / display list</strong>.</li>
+        <li>A <strong>vector generator</strong> converts each command into voltages that steer the beam directly from one endpoint to the other.</li>
+        <li>The beam traces only the required paths, then the cycle repeats to refresh the image.</li>
+      </ol>
+
+      <div class="eq">Refresh rate ≈ 1 ÷ (number of lines × time to draw one line)</div>
+
+      <p>That equation is the whole character of vector displays: <strong>more lines ⇒ slower refresh ⇒ flicker</strong>. A simple wireframe refreshes comfortably; a complex drawing cannot.</p>
+
+      <div class="grid2">
+        <div class="mini"><h4>Direct-view storage tube (DVST)</h4><p>A special random-scan CRT that stores the drawn image as a charge pattern, so it needs no refresh. Advantage: no flicker and no refresh electronics. Disadvantage: erasing means clearing the entire screen, and selected parts cannot be edited.</p></div>
+        <div class="mini"><h4>Where vector displays survive</h4><p>Oscilloscopes, radar, and historically CAD and flight simulators. Modern “vector” output (SVG, PDF, plotter) keeps the same idea — store geometry, not pixels.</p></div>
+      </div>
+
+      <h4 id="compare">Raster vs random scan — the comparison they keep asking</h4>
+      <p>This exact comparison has appeared at least a dozen times across the archived papers. Learn it as a table, not as prose.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Basis</th><th>Raster-scan</th><th>Random-scan (vector)</th></tr></thead>
+          <tbody>
+            <tr><td>Image stored as</td><td>Matrix of pixel intensity values</td><td>List of line/curve commands (display file)</td></tr>
+            <tr><td>Beam motion</td><td>Fixed zig-zag over every scan line</td><td>Directly along the object's edges, in drawing order</td></tr>
+            <tr><td>Refresh</td><td>Whole frame, at fixed rate</td><td>Only the drawn lines; rate depends on line count</td></tr>
+            <tr><td>Memory</td><td>Proportional to resolution × bit depth</td><td>Proportional to number of lines/vertices</td></tr>
+            <tr><td>Realism</td><td>Filled areas, shading, textures, photographs</td><td>Wireframe / outline only; solid fill is difficult</td></tr>
+            <tr><td>Line quality</td><td>Jagged (aliasing) on slanted lines</td><td>Very smooth, precise lines</td></tr>
+            <tr><td>Complexity limit</td><td>Resolution-bound, not line-count-bound</td><td>Flicker grows with the number of lines</td></tr>
+            <tr><td>Cost / hardware</td><td>Cheap, standard memory-based displays</td><td>Special deflection and vector hardware</td></tr>
+            <tr><td>Typical use</td><td>Monitors, phones, TVs, games, photos</td><td>Oscilloscopes, radar, pen plotters, early CAD</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- ---------- FLAT PANEL ---------- -->
+      <h3 id="flat">Flat-panel displays</h3>
+      <p>Flat panels replaced the bulky CRT because they are thin, light, low-power and geometrically stable. The syllabus expects LCD, LED and OLED, plus enough understanding to compare them.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Technology</th><th>How it makes light</th><th>Key traits</th><th>Watch out for</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>LCD</strong> (liquid crystal display)</td>
+              <td>A backlight shines through liquid-crystal cells whose polarisation is controlled by voltage; colour filters create R/G/B subpixels.</td>
+              <td>Thin, cheap, low power, sharp at native resolution. Variants: TN (fast, cheap, narrow viewing angle), IPS (wide angle, accurate colour), VA (high contrast, slower).</td>
+              <td>Backlight bleed, dead pixels, response time (motion blur); black is “dimmed light”, not true black.</td>
+            </tr>
+            <tr>
+              <td><strong>LED</strong> (LED-backlit LCD)</td>
+              <td>Still an LCD — the light source is a grid of LEDs instead of a CCFL tube.</td>
+              <td>Brighter, thinner, more efficient; local dimming improves contrast.</td>
+              <td>Marketing term: “LED TV” is not a new display technology.</td>
+            </tr>
+            <tr>
+              <td><strong>OLED</strong></td>
+              <td>Each pixel is an organic light-emitting diode that emits its own light.</td>
+              <td>True black (pixels off), very high contrast, fast response, thin and flexible, wide viewing angle.</td>
+              <td>Burn-in on static content, lower peak brightness on large areas, higher cost, blue subpixel aging.</td>
+            </tr>
+            <tr>
+              <td><strong>Plasma</strong></td>
+              <td>Ultraviolet discharge in tiny gas cells excites phosphors.</td>
+              <td>Deep blacks, wide viewing angle, large sizes (historically).</td>
+              <td>Heavy, power-hungry, burn-in; effectively discontinued.</td>
+            </tr>
+            <tr>
+              <td><strong>E-paper</strong></td>
+              <td>Charged pigment particles moved by an electric field.</td>
+              <td>Bistable (uses power only when changing), readable in sunlight, paper-like.</td>
+              <td>Slow refresh, limited colour — e-readers, signage.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- ---------- 3D ---------- -->
+      <h3 id="threed">3D viewing devices</h3>
+      <p>A physical screen is flat, so depth must be <em>simulated</em>. The strongest cue the hardware can exploit is <strong>binocular disparity</strong> — send a slightly different image to each eye.</p>
+
+      <div class="grid2">
+        <div class="mini">
+          <h4>Stereoscopic displays</h4>
+          <p><strong>Active shutter:</strong> glasses blank each eye in sync with alternating frames. <strong>Passive polarised:</strong> two images with orthogonal polarisation, cheap glasses (cinema). <strong>Anaglyph:</strong> red/cyan filters — cheap but colour-distorting.</p>
+        </div>
+        <div class="mini">
+          <h4>Autostereoscopic</h4>
+          <p>No glasses: a parallax barrier or lenticular lens sheet directs different columns of pixels to each eye. Works only near a sweet spot; used in some phones and 3D signage.</p>
+        </div>
+        <div class="mini">
+          <h4>Head-mounted displays (HMD)</h4>
+          <p>Two small displays plus lenses, with head tracking (3 or 6 degrees of freedom). Low latency and high refresh are essential to avoid simulator sickness. Examples: Meta Quest, HTC Vive, PSVR, Apple Vision Pro.</p>
+        </div>
+        <div class="mini">
+          <h4>CAVE and light-field</h4>
+          <p>A CAVE projects onto the walls of a room for group immersion. Light-field and holographic displays aim to reproduce many views at once — still an emerging area.</p>
+        </div>
+      </div>
+
+      <div class="note">
+        <span class="lbl">Depth cues beyond stereo</span>
+        <p>Occlusion, perspective, relative size, shading, texture gradient, motion parallax and accommodation all contribute. That is why a good 2D rendering already “looks 3D”.</p>
+      </div>
+    </section>
+
+    <!-- ================= SOFTWARE ================= -->
+    <section id="coords">
+      <h2>1.2.2 Graphics software and tools</h2>
+      <h3>Coordinate representations</h3>
+      <p>Graphics software moves the <em>same object</em> through several coordinate spaces. Being able to name them is worth easy marks.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Space</th><th>What it describes</th><th>Typical range</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Model / object</strong></td><td>An object's own local coordinates, before placement</td><td>Metres, arbitrary units</td></tr>
+            <tr><td><strong>World</strong></td><td>Where objects sit relative to each other in the scene</td><td>Scene units</td></tr>
+            <tr><td><strong>Viewing / eye</strong></td><td>Scene measured from the camera's position and orientation</td><td>Camera space</td></tr>
+            <tr><td><strong>Normalised (NDC)</strong></td><td>Scene mapped into a standard cube (e.g. −1…1)</td><td>Device-independent</td></tr>
+            <tr><td><strong>Screen / device</strong></td><td>Actual pixels on the output surface</td><td>0…width, 0…height</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4>Cartesian vs screen coordinates</h4>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Basis</th><th>Cartesian (mathematical)</th><th>Screen (computer graphics)</th></tr></thead>
+          <tbody>
+            <tr><td>Origin</td><td>Centre of the plane</td><td>Top-left corner of the window/screen</td></tr>
+            <tr><td>Positive x</td><td>Right</td><td>Right</td></tr>
+            <tr><td>Positive y</td><td><strong>Up</strong></td><td><strong>Down</strong></td></tr>
+            <tr><td>Negative coordinates</td><td>Allowed (four quadrants)</td><td>Usually not visible</td></tr>
+            <tr><td>Unit</td><td>Mathematical units</td><td>Pixels</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note ok">
+        <span class="lbl">Why y points down</span>
+        <p>Raster scan starts at the top-left and works downward, so screen memory is naturally addressed row by row from the top. The window-to-viewport mapping in 1.3 therefore often adds a vertical flip when converting to device coordinates: <code>y<sub>device</sub> = y<sub>vmax</sub> − (y<sub>v</sub> − y<sub>vmin</sub>)</code>.</p>
+      </div>
+
+      <h3>Graphics functions</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Category</th><th>Purpose</th><th>Examples</th></tr></thead>
+          <tbody>
+            <tr><td>Output primitives</td><td>Basic shapes the system can draw</td><td>point, line, polyline, polygon, circle, text</td></tr>
+            <tr><td>Attributes</td><td>How primitives look</td><td>colour, line width/style, fill pattern, font</td></tr>
+            <tr><td>Transformations</td><td>Move, rotate, scale, shear, reflect</td><td>translate, rotate, scale, model/view matrices</td></tr>
+            <tr><td>Viewing &amp; clipping</td><td>Select and map the visible region</td><td>window, viewport, clip rectangle, projection</td></tr>
+            <tr><td>Input</td><td>Read devices and events</td><td>mouse position, key press, pick object</td></tr>
+            <tr><td>Control</td><td>Manage windows, buffers, state</td><td>clear screen, swap buffers, set viewport</td></tr>
+            <tr><td>Query</td><td>Ask the system about its state/capabilities</td><td>screen size, current colour, supported formats</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 id="standards">Software standards</h3>
+      <p>A standard is an agreed interface. It lets one program run on many machines and protects the application from hardware details. The syllabus names PHIGS, so learn it properly alongside the modern APIs.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Standard</th><th>What it is</th><th>Status / note</th></tr></thead>
+          <tbody>
+            <tr><td><strong>GKS</strong> (Graphical Kernel System)</td><td>First ISO 2D graphics standard (1985): primitives, attributes, segments, workstations</td><td>Historically important; 2D only</td></tr>
+            <tr><td><strong>PHIGS</strong> (Programmer's Hierarchical Interactive Graphics System)</td><td>ISO 3D standard with a <em>hierarchical</em> structure store: structures can contain sub-structures; retained mode; workstations for output and input</td><td>Predecessor of modern scene graphs</td></tr>
+            <tr><td><strong>PHIGS+</strong></td><td>Extension adding shading, lighting and advanced primitives</td><td>Superset of PHIGS</td></tr>
+            <tr><td><strong>CGI / CGM</strong></td><td>Computer Graphics Interface (device-level control) / Metafile (stored picture exchange)</td><td>Exchange and driver standards</td></tr>
+            <tr><td><strong>OpenGL</strong></td><td>Cross-platform, hardware-accelerated 2D/3D API, state machine, immediate mode historically</td><td>Industry standard since 1992</td></tr>
+            <tr><td><strong>DirectX / Direct3D</strong></td><td>Microsoft's graphics and multimedia API family for Windows and Xbox</td><td>Direct3D is the 3D part</td></tr>
+            <tr><td><strong>WebGL</strong></td><td>Browser API based on OpenGL ES; JavaScript, no plug-ins</td><td>The web's standard 3D API</td></tr>
+            <tr><td><strong>Vulkan / Metal / WebGPU</strong></td><td>Modern low-overhead APIs with explicit control of GPU resources</td><td>Successors in performance-critical work</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note">
+        <span class="lbl">PHIGS “workstations” — what the syllabus means</span>
+        <p>In PHIGS a <em>workstation</em> is not a physical desk. It is an abstract output or input device (a window on a screen, a plotter, a digitiser) that interprets structures from the centralised structure store. The same structure can be displayed on several workstations with different attributes. This is <strong>retained mode</strong> — the system keeps the model — as opposed to the immediate-mode style of classic OpenGL, where you resend commands every frame.</p>
+      </div>
+
+      <h3>APIs vs tools vs engines</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Layer</th><th>Role</th><th>Examples</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Graphics API</strong></td><td>Low-level commands to draw primitives and control the GPU</td><td>OpenGL, Direct3D, WebGL, Vulkan, Metal</td></tr>
+            <tr><td><strong>Content / modelling tool</strong></td><td>Author assets: meshes, materials, rigs, animation</td><td>Maya, Blender, 3ds Max, ZBrush</td></tr>
+            <tr><td><strong>Game engine / runtime</strong></td><td>Assemble assets, physics, input, audio and rendering into an interactive application</td><td>Unity, Unreal Engine, Godot</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted">An API is not a modelling tool. OpenGL does not “make” a 3D model; Maya and Blender do. Unity is neither a pure API nor a modelling tool — it is an engine that calls an API underneath.</p>
+
+      <div class="note warn">
+        <span class="lbl">This distinction is examined</span>
+        <p>Old papers repeatedly asked <em>“What is OpenGL? Write the basic command to draw a pixel, line and polygon.”</em> and <em>“Explain callback function with example.”</em> Those are answered in the next two blocks.</p>
+      </div>
+    </section>
+
+    <!-- ================= OPENGL ================= -->
+    <section id="opengl">
+      <h2>OpenGL essentials</h2>
+      <p><strong>OpenGL</strong> (Open Graphics Library) is a cross-platform API for rendering 2D and 3D graphics using the GPU. It is a <em>state machine</em>: you set state (colour, line width, matrix), then issue primitives; state persists until changed.</p>
+
+      <h4>Why OpenGL is used</h4>
+      <ul>
+        <li><strong>Portability</strong> — the same code runs on Windows, Linux, macOS, mobile (OpenGL ES).</li>
+        <li><strong>Hardware acceleration</strong> — drawing is delegated to the GPU.</li>
+        <li><strong>Abstraction</strong> — you describe geometry, not individual pixels.</li>
+        <li><strong>Interoperability</strong> — works with C, C++, Python, Java, and many windowing libraries.</li>
+        <li><strong>Standardisation</strong> — a stable, widely documented API with long-term support.</li>
+      </ul>
+
+      <h4>Program structure</h4>
+      <ol>
+        <li>Initialise the windowing library (GLFW, SDL2 or GLUT) and create a window + OpenGL context.</li>
+        <li>Set up the viewport, projection and initial state.</li>
+        <li>Enter the render loop: clear → draw → swap buffers → handle events.</li>
+        <li>Free resources and close the window.</li>
+      </ol>
+
+      <h4>Primitive constants (legacy immediate mode)</h4>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Constant</th><th>Draws</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">GL_POINTS</td><td>One point per vertex</td></tr>
+            <tr><td class="mono">GL_LINES</td><td>Pairs of vertices as separate line segments</td></tr>
+            <tr><td class="mono">GL_LINE_STRIP</td><td>Connected polyline</td></tr>
+            <tr><td class="mono">GL_LINE_LOOP</td><td>Polyline with the last vertex joined to the first</td></tr>
+            <tr><td class="mono">GL_TRIANGLES</td><td>Every three vertices form a triangle</td></tr>
+            <tr><td class="mono">GL_TRIANGLE_STRIP / FAN</td><td>Efficient connected triangle meshes</td></tr>
+            <tr><td class="mono">GL_QUADS</td><td>Every four vertices form a quadrilateral (legacy)</td></tr>
+            <tr><td class="mono">GL_POLYGON</td><td>One convex polygon from all vertices (legacy)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4>Minimal example</h4>
+      <div class="eq" style="white-space:pre; line-height:1.55">glClearColor(0,0,0,1);      // background state
+glClear(GL_COLOR_BUFFER_BIT); // clear the frame buffer
+
+glColor3f(1.0, 0.0, 0.0);    // current colour = red
+glLineWidth(2.0);
+glBegin(GL_LINES);           // start a primitive
+    glVertex2f(0.2f, 0.2f);
+    glVertex2f(0.8f, 0.8f);
+glEnd();                     // finish it
+
+glFlush();                   // send commands to the GPU</div>
+
+      <h4>Colour commands</h4>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Function</th><th>Meaning</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">glColor3f(r,g,b)</td><td>Set current colour; components in 0.0–1.0</td></tr>
+            <tr><td class="mono">glColor4f(r,g,b,a)</td><td>Colour with alpha (transparency/blending)</td></tr>
+            <tr><td class="mono">glClearColor(r,g,b,a)</td><td>Set the colour used by <code>glClear</code></td></tr>
+            <tr><td class="mono">glShadeModel(GL_FLAT / GL_SMOOTH)</td><td>Constant vs interpolated colour across a primitive</td></tr>
+            <tr><td class="mono">glEnable(GL_BLEND) + glBlendFunc(...)</td><td>Turn on alpha blending</td></tr>
+            <tr><td class="mono">glColor3ub(0–255, …)</td><td>Same, using 8-bit integer components</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4>Callback functions</h4>
+      <p>A <strong>callback</strong> is a function you write and <em>register</em> with the toolkit. You never call it yourself — the event loop calls it when the corresponding event happens.</p>
+      <div class="eq" style="white-space:pre; line-height:1.55">void display() {            // called whenever the window must be redrawn
+    glClear(GL_COLOR_BUFFER_BIT);
+    // ... draw scene ...
+    glutSwapBuffers();
+}
+int main(int argc, char** argv) {
+    glutInit(&amp;argc, argv);
+    glutCreateWindow("Callback demo");
+    glutDisplayFunc(display);     // register: display callback
+    glutReshapeFunc(reshape);     // window resized
+    glutKeyboardFunc(keyboard);   // key pressed
+    glutMouseFunc(mouse);         // mouse button
+    glutMainLoop();               // event loop: dispatch to callbacks
+    return 0;
+}</div>
+      <p class="small muted">With GLFW/SDL2 the same idea uses a poll/event loop instead of GLUT callbacks, but the concept — the framework invokes your handler — is identical.</p>
+
+      <div class="note">
+        <span class="lbl">Model answer in one line</span>
+        <p>“A callback function is an application-defined function registered with the graphics toolkit (e.g. <code>glutDisplayFunc</code>) that the toolkit invokes automatically when an event such as redraw, resize, key press or mouse click occurs.”</p>
+      </div>
+    </section>
+
+    <!-- ================= 1.3 PIPELINE ================= -->
+    <section id="pipeline2d">
+      <h2>1.3 The graphics pipeline</h2>
+      <p>A <strong>pipeline</strong> is the ordered sequence of steps that converts a scene description into pixels. The 2D pipeline is the simpler case; the 3D pipeline adds depth, projection and a camera.</p>
+
+      <h3>1.3.1 Two-dimensional (2D) viewing pipeline</h3>
+
+      <figure class="fig">
+        <svg viewBox="0 0 760 120" role="img" aria-label="2D viewing pipeline stages">
+          <defs>
+            <marker id="ar4" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#6366f1"/></marker>
+          </defs>
+          <g font-family="system-ui,sans-serif" font-size="10.5" fill="#1e293b">
+            <rect x="2" y="30" width="98" height="54" rx="9" fill="#eef0ff" stroke="#6366f1"/><text x="51" y="52" text-anchor="middle" font-weight="700">World</text><text x="51" y="66" text-anchor="middle">coordinates</text>
+            <rect x="130" y="30" width="98" height="54" rx="9" fill="#e0f2fe" stroke="#0891b2"/><text x="179" y="52" text-anchor="middle" font-weight="700">Window</text><text x="179" y="66" text-anchor="middle">selection</text>
+            <rect x="258" y="30" width="98" height="54" rx="9" fill="#fef3c7" stroke="#b45309"/><text x="307" y="52" text-anchor="middle" font-weight="700">Clip</text><text x="307" y="66" text-anchor="middle">to window</text>
+            <rect x="386" y="30" width="120" height="54" rx="9" fill="#dcfce7" stroke="#0f9d58"/><text x="446" y="52" text-anchor="middle" font-weight="700">Window → viewport</text><text x="446" y="66" text-anchor="middle">mapping</text>
+            <rect x="536" y="30" width="98" height="54" rx="9" fill="#f3e8ff" stroke="#7e22ce"/><text x="585" y="52" text-anchor="middle" font-weight="700">Rasterise</text><text x="585" y="66" text-anchor="middle">scan convert</text>
+            <rect x="664" y="30" width="94" height="54" rx="9" fill="#111827" stroke="#111827"/><text x="711" y="52" text-anchor="middle" fill="#fff" font-weight="700">Display</text><text x="711" y="66" text-anchor="middle" fill="#cbd5e1">pixels</text>
+            <g stroke="#6366f1" stroke-width="2" marker-end="url(#ar4)">
+              <line x1="100" y1="57" x2="126" y2="57"/><line x1="228" y1="57" x2="254" y2="57"/><line x1="356" y1="57" x2="382" y2="57"/>
+              <line x1="506" y1="57" x2="532" y2="57"/><line x1="634" y1="57" x2="660" y2="57"/>
+            </g>
+            <text x="380" y="104" text-anchor="middle" font-size="10" fill="#64748b">optional modelling transform first: object coordinates → world coordinates</text>
+          </g>
+        </svg>
+        <figcaption>Figure 3 — The 2D viewing pipeline.</figcaption>
+      </figure>
+
+      <h4>Stage by stage</h4>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Stage</th><th>What happens</th><th>Key idea</th></tr></thead>
+          <tbody>
+            <tr><td><strong>1. Model → world</strong></td><td>Each object is placed in the scene by translation, rotation and scaling</td><td>Optional if you draw directly in world coordinates</td></tr>
+            <tr><td><strong>2. Select the window</strong></td><td>A rectangle in world coordinates defines the part of the scene you want to see</td><td><strong>Window</strong> = what part of the world is visible</td></tr>
+            <tr><td><strong>3. Clip</strong></td><td>Geometry outside the window is discarded or cut at the boundary</td><td>Saves work; prevents overflow outside the viewport</td></tr>
+            <tr><td><strong>4. Window → viewport</strong></td><td>Scale and translate the window contents into the screen rectangle</td><td><strong>Viewport</strong> = where it appears on the display</td></tr>
+            <tr><td><strong>5. Rasterise</strong></td><td>Lines, curves and fills become pixels (Unit 2's algorithms)</td><td>Continuous geometry → discrete samples</td></tr>
+            <tr><td><strong>6. Display</strong></td><td>Pixels are written to the frame buffer and read by the video controller</td><td>The pipeline ends in light</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note">
+        <span class="lbl">The one-line distinction</span>
+        <p><strong>Window</strong> selects the region in world coordinates. <strong>Viewport</strong> selects the region on the screen. The mapping between them preserves relative position and scale unless you deliberately choose different aspect ratios.</p>
+      </div>
+
+      <h3 id="w2v">Window-to-viewport transformation</h3>
+      <p>Each axis is mapped independently with a scale and a translation:</p>
+      <div class="eq">x<sub>v</sub> = x<sub>vmin</sub> + (x<sub>w</sub> − x<sub>wmin</sub>) × (x<sub>vmax</sub> − x<sub>vmin</sub>) ÷ (x<sub>wmax</sub> − x<sub>wmin</sub>)</div>
+      <div class="eq">y<sub>v</sub> = y<sub>vmin</sub> + (y<sub>w</sub> − y<sub>wmin</sub>) × (y<sub>vmax</sub> − y<sub>vmin</sub>) ÷ (y<sub>wmax</sub> − y<sub>wmin</sub>)</div>
+      <p>In matrix form, with <code>s<sub>x</sub></code> and <code>s<sub>y</sub></code> the scale factors and <code>t<sub>x</sub>, t<sub>y</sub></code> the translations:</p>
+      <div class="eq">s<sub>x</sub> = (x<sub>vmax</sub>−x<sub>vmin</sub>)/(x<sub>wmax</sub>−x<sub>wmin</sub>), &nbsp; t<sub>x</sub> = x<sub>vmin</sub> − s<sub>x</sub>·x<sub>wmin</sub></div>
+      <div class="eq" style="white-space:pre">⎡x<sub>v</sub>⎤   ⎡s<sub>x</sub> 0  t<sub>x</sub>⎤ ⎡x<sub>w</sub>⎤
+⎢y<sub>v</sub>⎥ = ⎢0  s<sub>y</sub> t<sub>y</sub>⎥ ⎢y<sub>w</sub>⎥
+⎣1 ⎦   ⎣0  0  1 ⎦ ⎣1 ⎦</div>
+
+      <figure class="fig">
+        <svg viewBox="0 0 640 250" role="img" aria-label="Window in world coordinates mapped onto a viewport on screen">
+          <g font-family="system-ui,sans-serif" font-size="10.5" fill="#475569">
+            <rect x="24" y="34" width="240" height="180" fill="#f8fafc" stroke="#cbd5e1"/>
+            <text x="24" y="26" font-weight="700" fill="#334155">World coordinates</text>
+            <rect x="88" y="76" width="112" height="96" fill="#6366f1" fill-opacity=".12" stroke="#6366f1" stroke-width="2"/>
+            <circle cx="88" cy="172" r="3" fill="#0891b2"/><circle cx="200" cy="76" r="3" fill="#0891b2"/>
+            <rect x="60" y="82" width="70" height="52" fill="none" stroke="#94a3b8" stroke-dasharray="4 3"/>
+            <text x="96" y="188" fill="#0891b2">(x<tspan font-size="8" dy="2">wmin</tspan><tspan dy="-2">, y</tspan><tspan font-size="8" dy="2">wmin</tspan><tspan dy="-2">)</tspan></text>
+            <text x="204" y="70" fill="#0891b2">(x<tspan font-size="8" dy="2">wmax</tspan><tspan dy="-2">, y</tspan><tspan font-size="8" dy="2">wmax</tspan><tspan dy="-2">)</tspan></text>
+            <text x="144" y="128" text-anchor="middle" font-weight="700" fill="#4338ca">window</text>
+
+            <path d="M282 124 L340 124" stroke="#6366f1" stroke-width="2" stroke-dasharray="5 4"/>
+            <path d="M334 118 L342 124 L334 130" fill="none" stroke="#6366f1" stroke-width="2"/>
+            <text x="311" y="114" text-anchor="middle" font-size="9" fill="#6366f1">map</text>
+
+            <rect x="368" y="34" width="248" height="180" rx="6" fill="#0f172a"/>
+            <text x="368" y="26" font-weight="700" fill="#334155">Screen (device coordinates)</text>
+            <rect x="400" y="76" width="150" height="96" fill="#22d3ee" fill-opacity=".18" stroke="#22d3ee" stroke-width="2"/>
+            <text x="475" y="128" text-anchor="middle" font-weight="700" fill="#e0f2fe">viewport</text>
+            <text x="475" y="146" text-anchor="middle" font-size="9" fill="#94a3b8">same picture, different rectangle</text>
+            <text x="400" y="190" font-size="9" fill="#64748b">(0,0) is top-left; y grows downward</text>
+          </g>
+        </svg>
+        <figcaption>Figure 4 — Window (world) mapped into a viewport (screen).</figcaption>
+      </figure>
+
+      <div class="note warn">
+        <span class="lbl">Aspect-ratio trap</span>
+        <p>If the window is 3 × 3 and the viewport is 2 × 1, then <code>s<sub>x</sub> ≠ s<sub>y</sub></code> and the picture stretches. To preserve shape, keep <code>s<sub>x</sub> = s<sub>y</sub></code> (or make window and viewport the same aspect ratio). Exam answers that mention this get the “application” mark.</p>
+      </div>
+    </section>
+
+    <!-- ================= 3D PIPELINE ================= -->
+    <section id="pipeline3d">
+      <h2>1.3.2 Three-dimensional (3D) viewing pipeline</h2>
+      <p>The 3D pipeline is the 2D pipeline plus a camera and a projection. Its job is to turn a 3D scene into a 2D image while preserving the visual cues the viewer needs.</p>
+
+      <figure class="fig">
+        <svg viewBox="0 0 780 210" role="img" aria-label="3D viewing pipeline stages from model coordinates to display">
+          <defs>
+            <marker id="ar5" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#0f9d58"/></marker>
+          </defs>
+          <g font-family="system-ui,sans-serif" font-size="10" fill="#1e293b">
+            <rect x="4" y="26" width="104" height="58" rx="9" fill="#eef0ff" stroke="#6366f1"/><text x="56" y="49" text-anchor="middle" font-weight="700">Model</text><text x="56" y="63" text-anchor="middle">coords (MC)</text><text x="56" y="76" text-anchor="middle" font-size="8.5" fill="#64748b">object space</text>
+            <rect x="134" y="26" width="104" height="58" rx="9" fill="#e0f2fe" stroke="#0891b2"/><text x="186" y="49" text-anchor="middle" font-weight="700">World</text><text x="186" y="63" text-anchor="middle">coords (WC)</text><text x="186" y="76" text-anchor="middle" font-size="8.5" fill="#64748b">scene space</text>
+            <rect x="264" y="26" width="104" height="58" rx="9" fill="#fef3c7" stroke="#b45309"/><text x="316" y="49" text-anchor="middle" font-weight="700">Viewing</text><text x="316" y="63" text-anchor="middle">coords (VC)</text><text x="316" y="76" text-anchor="middle" font-size="8.5" fill="#64748b">camera space</text>
+            <rect x="394" y="26" width="104" height="58" rx="9" fill="#fce7f3" stroke="#be185d"/><text x="446" y="49" text-anchor="middle" font-weight="700">Projection</text><text x="446" y="63" text-anchor="middle">3D → 2D</text><text x="446" y="76" text-anchor="middle" font-size="8.5" fill="#64748b">parallel / perspective</text>
+            <rect x="524" y="26" width="104" height="58" rx="9" fill="#dcfce7" stroke="#0f9d58"/><text x="576" y="49" text-anchor="middle" font-weight="700">Clip + NDC</text><text x="576" y="63" text-anchor="middle">view volume</text><text x="576" y="76" text-anchor="middle" font-size="8.5" fill="#64748b">perspective divide</text>
+            <rect x="654" y="26" width="120" height="58" rx="9" fill="#f3e8ff" stroke="#7e22ce"/><text x="714" y="49" text-anchor="middle" font-weight="700">Viewport + raster</text><text x="714" y="63" text-anchor="middle">pixels + depth</text><text x="714" y="76" text-anchor="middle" font-size="8.5" fill="#64748b">shading</text>
+            <g stroke="#0f9d58" stroke-width="2" marker-end="url(#ar5)">
+              <line x1="108" y1="55" x2="130" y2="55"/><line x1="238" y1="55" x2="260" y2="55"/><line x1="368" y1="55" x2="390" y2="55"/>
+              <line x1="498" y1="55" x2="520" y2="55"/><line x1="628" y1="55" x2="650" y2="55"/>
+            </g>
+            <g font-size="8.5" fill="#64748b" text-anchor="middle">
+              <text x="119" y="108">M<tspan font-size="7" dy="2">model</tspan></text>
+              <text x="249" y="108">M<tspan font-size="7" dy="2">view</tspan></text>
+              <text x="379" y="108">M<tspan font-size="7" dy="2">proj</tspan></text>
+              <text x="509" y="108">÷w</text>
+              <text x="639" y="108">M<tspan font-size="7" dy="2">viewport</tspan></text>
+            </g>
+            <rect x="4" y="130" width="770" height="60" rx="9" fill="#f8fafc" stroke="#e2e8f0"/>
+            <text x="20" y="152" font-weight="700" fill="#334155">Along the way:</text>
+            <text x="20" y="170" font-size="9.5" fill="#64748b">back-face culling → hidden-surface removal (z-buffer) → lighting &amp; shading → anti-aliasing → scan conversion</text>
+          </g>
+        </svg>
+        <figcaption>Figure 5 — The 3D viewing pipeline. Each arrow is a matrix (plus a perspective divide).</figcaption>
+      </figure>
+
+      <h4>Stage by stage</h4>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Stage</th><th>Transformation</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td>Model local → world</td><td><code>M<sub>model</sub></code></td><td>Place, orient and scale each object in the scene</td></tr>
+            <tr><td>World → viewing</td><td><code>M<sub>view</sub></code></td><td>Move the scene into camera space using eye position, look-at point and up vector</td></tr>
+            <tr><td>Viewing → projection</td><td><code>M<sub>proj</sub></code></td><td>Parallel or perspective projection; perspective divide by <code>w</code> introduces foreshortening</td></tr>
+            <tr><td>Clip</td><td>—</td><td>Remove geometry outside the view volume (frustum or box); clip in homogeneous/NDC space</td></tr>
+            <tr><td>NDC → device</td><td><code>M<sub>viewport</sub></code></td><td>Map the normalised cube to screen pixels</td></tr>
+            <tr><td>Rasterise + shade</td><td>—</td><td>Determine covered pixels, depth-test them, compute colour (lighting, texture)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4>Parallel vs perspective projection</h4>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Property</th><th>Parallel (orthographic)</th><th>Perspective</th></tr></thead>
+          <tbody>
+            <tr><td>Projectors</td><td>Parallel to each other</td><td>Converge at the centre of projection (eye)</td></tr>
+            <tr><td>Size with distance</td><td>Constant — no foreshortening</td><td>Distant objects appear smaller</td></tr>
+            <tr><td>Parallel lines</td><td>Stay parallel</td><td>May converge to a vanishing point</td></tr>
+            <tr><td>Use</td><td>Engineering drawings, CAD, measurement</td><td>Realistic views, games, film, VR</td></tr>
+            <tr><td>Variants</td><td>Orthographic, axonometric, oblique (cavalier/cabinet)</td><td>One-, two-, three-point perspective</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note">
+        <span class="lbl">Depth is not automatic</span>
+        <p>Projection throws away depth. The <strong>z-buffer</strong> restores it for visibility: each pixel keeps the depth of the nearest fragment so far, and a new fragment wins only if it is closer. Without a depth test, farther surfaces can paint over nearer ones.</p>
+      </div>
+
+      <h4>2D pipeline vs 3D pipeline</h4>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Basis</th><th>2D pipeline</th><th>3D pipeline</th></tr></thead>
+          <tbody>
+            <tr><td>Input</td><td>2D primitives in a plane</td><td>3D objects with depth</td></tr>
+            <tr><td>Coordinates</td><td>World → window → viewport → device</td><td>Model → world → viewing → projection → NDC → device</td></tr>
+            <tr><td>Camera</td><td>Not needed</td><td>Eye position, look-at, up vector</td></tr>
+            <tr><td>Projection</td><td>None (the plane is already 2D)</td><td>Parallel or perspective, plus perspective divide</td></tr>
+            <tr><td>Visibility</td><td>Trivial (painter's order is enough)</td><td>Requires hidden-surface removal (z-buffer, etc.)</td></tr>
+            <tr><td>Shading</td><td>Flat colour / 2D effects</td><td>Lighting, materials, textures, shadows</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ================= APPLICATIONS ================= -->
+    <section id="apps">
+      <h2>1.4 Applications of computer graphics</h2>
+      <p>Do not memorise a list — memorise <em>what graphics adds</em> in each field: it makes structure and behaviour visible, and it lets people practise or decide before committing real resources.</p>
+
+      <div class="grid2">
+        <div class="mini">
+          <h4>Medicine</h4>
+          <p>CT and MRI slices are reconstructed into 3D anatomy; surgical planning and simulation; virtual endoscopy; medical education; telemedicine. Graphics turns numeric voxel data into something a clinician can interpret at a glance.</p>
+        </div>
+        <div class="mini">
+          <h4>Engineering</h4>
+          <p>CAD models for design and inspection; finite-element results shown as colour maps of stress, heat or fluid flow; CFD visualisation; PCB and mechanical assembly checks; simulation before manufacturing.</p>
+        </div>
+        <div class="mini">
+          <h4>Art, design and entertainment</h4>
+          <p>Digital illustration and photo editing; 3D modelling, animation and VFX; product visualisation, architecture and advertising; typography, icons and interface design; games and film.</p>
+        </div>
+        <div class="mini">
+          <h4>Education and training</h4>
+          <p>Interactive simulations (chemistry, physics, anatomy), flight and driving simulators, virtual labs. Learners can repeat, pause and safely make mistakes.</p>
+        </div>
+        <div class="mini">
+          <h4>Science and business</h4>
+          <p>Molecular and climate visualisation; GIS and cartography; dashboards and charts that expose trends in data; presentation graphics.</p>
+        </div>
+        <div class="mini">
+          <h4>AR / VR and games</h4>
+          <p>AR overlays digital objects on the real world (navigation, retail try-on, maintenance); VR renders a fully immersive scene (training, therapy, design review); games drive real-time rendering research.</p>
+        </div>
+      </div>
+
+      <div class="note ok">
+        <span class="lbl">Choosing a representation — a favourite short question</span>
+        <ul>
+          <li>Photograph or realistic scene → <strong>raster</strong> image / texture.</li>
+          <li>Logo or diagram that must scale → <strong>vector</strong> paths.</li>
+          <li>Interactive 3D scene → model + textures + API/engine.</li>
+          <li>Technical drawing → CAD geometry + appropriate projection.</li>
+          <li>Immersive experience → real-time 3D + tracking + headset.</li>
+        </ul>
+        <p>The right answer depends on detail, editability, performance and where the image will be used.</p>
+      </div>
+    </section>
+
+    <!-- ================= NUMERICALS ================= -->
+    <section id="numericals">
+      <h2>Solved numericals — the display-system workshop</h2>
+      <p>Every one of these has appeared, or is directly modelled on, a real IOE question. Work them with a pen. The arithmetic is simple; the marks are lost on <strong>units</strong>.</p>
+
+      <div class="note">
+        <span class="lbl">Unit discipline</span>
+        <p>1 byte = 8 bits &nbsp;·&nbsp; 1 KiB = 1024 B &nbsp;·&nbsp; 1 MiB = 1024² B = 1,048,576 B &nbsp;·&nbsp; 1 MB = 10⁶ B.<br>
+        State which convention you use. An examiner who wants “MB” will usually accept either if the working is clear.</p>
+      </div>
+
+      <div class="card">
+        <h3>N1 · Frame buffer size and refresh bandwidth <span class="tag old">2083 Baishakh Q1</span></h3>
+        <p><em>A raster display has resolution 1280 × 1024 and 24 bits per pixel. Find the frame-buffer size in MB. At 60 frames per second, find the data rate needed to refresh it.</em></p>
+        <p><strong>Step 1 — total pixels:</strong> 1280 × 1024 = 1,310,720 pixels.</p>
+        <p><strong>Step 2 — total bits:</strong> 1,310,720 × 24 = 31,457,280 bits.</p>
+        <p><strong>Step 3 — convert:</strong> ÷ 8 = 3,932,160 bytes = 3,840 KiB = <strong>3.75 MiB</strong> (≈ 3.93 MB decimal).</p>
+        <p><strong>Step 4 — data rate:</strong> 3,932,160 × 60 = 235,929,600 bytes/s = <strong>225 MiB/s</strong> (≈ 236 MB/s).</p>
+        <p><strong>Bonus — time to display one pixel:</strong> 1 ÷ (1,310,720 × 60) = 1 ÷ 78,643,200 ≈ <strong>12.7 ns</strong>.</p>
+      </div>
+
+      <div class="card">
+        <h3>N2 · Pixel display time <span class="tag new">2082 Kartik Q1</span></h3>
+        <p><em>Calculate the time required to display a pixel on a 1024 × 768 monitor at a refresh rate of 60 Hz.</em></p>
+        <p><strong>Pixels per frame:</strong> 1024 × 768 = 786,432. <strong>Pixels per second:</strong> 786,432 × 60 = 47,185,920.</p>
+        <div class="eq">t<sub>pixel</sub> = 1 ÷ 47,185,920 s = 2.119 × 10⁻⁸ s ≈ <strong>21.2 ns</strong></div>
+        <p>Useful companions: one full frame takes 1/60 s = <strong>16.67 ms</strong>; one scan line takes 16.67 ms ÷ 768 ≈ <strong>21.7 µs</strong>.</p>
+      </div>
+
+      <div class="card">
+        <h3>N3 · Video storage <span class="tag new">2081 Chaitra Q1</span></h3>
+        <p><em>Calculate the frame-buffer size for a raster system recording a video for 1 minute at 1280 × 1024, 24 bits per pixel, refresh 25 fps.</em></p>
+        <p><strong>Single frame:</strong> 1280 × 1024 × 24 bits = 31,457,280 bits = 3,932,160 B = <strong>3.75 MiB</strong>.</p>
+        <p><strong>Frames in 1 minute:</strong> 25 × 60 = 1500.</p>
+        <p><strong>Total storage:</strong> 1500 × 3.75 MiB = 5,625 MiB = <strong>5.49 GiB</strong> ≈ 5.90 GB.</p>
+        <p><strong>Streaming rate:</strong> 3.75 MiB × 25 = <strong>93.75 MiB/s</strong>.</p>
+        <div class="note warn" style="margin-bottom:0"><p>The wording is ambiguous. Answer both readings: the <em>frame buffer</em> is 3.75 MiB (one screen); the <em>recording</em> needs 5.49 GiB. Saying both earns the marks; picking one risks half marks.</p></div>
+      </div>
+
+      <div class="card">
+        <h3>N4 · Loading time for a true-colour frame <span class="tag old">2082 Bhadra Q1</span></h3>
+        <p><em>A 1920 × 1080 frame buffer with 16 million colours is loaded at 10 Mbps. How long does it take?</em></p>
+        <p><strong>Bits per pixel:</strong> 2<sup>24</sup> = 16,777,216 ≈ 16 million → <strong>24 bpp</strong>.</p>
+        <p><strong>Frame size:</strong> 1920 × 1080 × 3 B = 6,220,800 B = <strong>5.93 MiB</strong> (≈ 6.22 MB).</p>
+        <p><strong>Transfer rate:</strong> 10 Mbps = 10 × 10⁶ ÷ 8 = 1.25 × 10⁶ B/s.</p>
+        <div class="eq">t = 6,220,800 ÷ 1,250,000 ≈ <strong>4.98 s</strong> ≈ 5 seconds</div>
+      </div>
+
+      <div class="card">
+        <h3>N5 · Frame buffer from intensity levels <span class="tag old">2081 Baishakh Q1</span></h3>
+        <p><em>A display can produce 1024 intensity levels, with resolution 1024 × 800. What frame-buffer size is required?</em></p>
+        <p><strong>Bits per pixel:</strong> 2<sup>n</sup> = 1024 → <strong>n = 10 bits</strong>.</p>
+        <p><strong>Total bits:</strong> 1024 × 800 × 10 = 8,192,000 bits.</p>
+        <p><strong>Bytes:</strong> 8,192,000 ÷ 8 = 1,024,000 B = 1,000 KiB = <strong>0.98 MiB</strong> (≈ 1 MB).</p>
+      </div>
+
+      <div class="card">
+        <h3>N6 · Row scan time and pixel access time <span class="tag old">2080 Baishakh Q1</span></h3>
+        <p><em>For a 640 × 480 raster system refreshed at 24 frames/s, find the time spent scanning each row and the access time per pixel.</em></p>
+        <p><strong>Row scan time</strong> = 1 ÷ (480 rows × 24 frames/s) = 1 ÷ 11,520 ≈ <strong>86.8 µs</strong>.</p>
+        <p><strong>Pixel access time</strong> = 1 ÷ (640 × 480 × 24) = 1 ÷ 7,372,800 ≈ <strong>135.6 ns</strong>.</p>
+      </div>
+
+      <div class="card">
+        <h3>N7 · Aspect-ratio resize <span class="tag old">2080 Bhadra Q1</span></h3>
+        <p><em>Resize a 1920 × 1080 image to width 1280 while keeping the aspect ratio. What is the new height?</em></p>
+        <p>Aspect ratio = 1920 : 1080 = 16 : 9. New height = 1280 × 1080 ÷ 1920 = <strong>720</strong> → 1280 × 720.</p>
+      </div>
+
+      <div class="card">
+        <h3>N8 · Colour depth from memory <span class="tag">common variant</span></h3>
+        <p><em>A 640 × 480 frame buffer occupies 900 KiB. How many bits per pixel does it use?</em></p>
+        <p>Frame size = 640 × 480 × b bits = 900 × 1024 × 8 bits = 7,372,800 bits.</p>
+        <p>b = 7,372,800 ÷ 307,200 = <strong>24 bits</strong> — about 16.7 million colours.</p>
+        <p class="small muted">Check with the table: 640 × 480 at 24 bpp = 0.88 MiB = 900 KiB. ✓</p>
+      </div>
+
+      <div class="card">
+        <h3>N9 · Bandwidth at a higher resolution</h3>
+        <p><em>A 1920 × 1080 display at 60 Hz with 24-bit colour — what bandwidth does the video controller need?</em></p>
+        <p>6,220,800 B/frame × 60 = 373,248,000 B/s ≈ <strong>356 MiB/s</strong> (≈ 373 MB/s).</p>
+        <p class="small muted">This is why DisplayPort/HDMI bandwidth matters: higher resolution × refresh × colour depth multiplies quickly.</p>
+      </div>
+
+      <div class="card">
+        <h3>N10 · Window-to-viewport with clipping <span class="tag new">2081 Chaitra Q3(a)</span></h3>
+        <p><em>Rectangle A(1,1), B(4,1), C(4,4), D(1,4). Window corners (2,2), (5,2), (5,5), (2,5). Viewport corners (0.5,0), (1,0), (1,0.5), (0,0.5). Compute the viewing transformation.</em></p>
+        <p><strong>Scale factors:</strong> s<sub>x</sub> = (1 − 0.5)/(5 − 2) = 0.5/3 = 1/6; s<sub>y</sub> = (0.5 − 0)/(5 − 2) = 1/6.</p>
+        <div class="eq">x<sub>v</sub> = 0.5 + (x − 2)/6 &nbsp;&nbsp;·&nbsp;&nbsp; y<sub>v</sub> = 0 + (y − 2)/6</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Corner</th><th>Mapped (x<sub>v</sub>, y<sub>v</sub>)</th><th>Visible?</th></tr></thead>
+            <tbody>
+              <tr><td>A(1,1)</td><td class="mono">(0.333, −0.167)</td><td>No (left of and below the viewport)</td></tr>
+              <tr><td>B(4,1)</td><td class="mono">(0.833, −0.167)</td><td>No (below)</td></tr>
+              <tr><td>C(4,4)</td><td class="mono">(0.833, 0.333)</td><td>Yes</td></tr>
+              <tr><td>D(1,4)</td><td class="mono">(0.333, 0.333)</td><td>No (left)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>Clip first, then map.</strong> The rectangle clipped to the window is (2,2), (4,2), (4,4), (2,4), which maps to (0.5,0), (0.833,0), (0.833,0.333), (0.5,0.333) — a clean fit inside the viewport.</p>
+        <p class="small muted">Marks come from (i) computing s<sub>x</sub>, s<sub>y</sub>, (ii) applying clipping, (iii) recognising that only part of the rectangle is visible.</p>
+      </div>
+
+      <div class="card">
+        <h3>N11 · Interlaced timing <span class="tag">concept check</span></h3>
+        <p><em>A display runs 1080i at a 60 Hz field rate. What is the frame rate, and how long does one field take?</em></p>
+        <p>Two fields make one frame → frame rate = 60 ÷ 2 = <strong>30 fps</strong>. One field = 1/60 s = <strong>16.67 ms</strong>; one frame = <strong>33.3 ms</strong>.</p>
+      </div>
+
+      <div class="card">
+        <h3>N12 · Frame size in a different colour model</h3>
+        <p><em>How much memory does a 1024 × 768 frame buffer need at 8, 16 and 32 bits per pixel?</em></p>
+        <p>Base = 786,432 pixels. 8 bpp → 786,432 B = <strong>0.75 MiB</strong>; 16 bpp → <strong>1.5 MiB</strong>; 32 bpp → <strong>3 MiB</strong>.</p>
+      </div>
+
+      <h3>Practice set</h3>
+      <p class="small muted">Answers are hidden — write them first.</p>
+      <div class="q">
+        <div class="q-head"><span class="q-src">Practice</span><span class="q-marks">5 quick problems</span></div>
+        <ol>
+          <li>Frame-buffer size for 800 × 600 at 8 bpp.</li>
+          <li>Frame-buffer size for 1366 × 768 at 24 bpp, in MiB.</li>
+          <li>Bandwidth for 2560 × 1440 at 32 bpp and 144 Hz.</li>
+          <li>Storage for a 2-minute 512 × 512, 24 bpp, 30 fps clip.</li>
+          <li>Bandwidth for 1920 × 1080 at 16 bpp and 60 Hz.</li>
+        </ol>
+        <details class="ans"><summary>Show answers with working</summary>
+          <div class="body">
+            <ol>
+              <li>800×600×1 = 480,000 B = <strong>468.75 KiB</strong>.</li>
+              <li>1366×768×3 = 3,147,264 B = <strong>3.00 MiB</strong>.</li>
+              <li>2560×1440×4 = 14,745,600 B; ×144 = 2,123,366,400 B/s ≈ <strong>1.98 GiB/s</strong>.</li>
+              <li>512×512×3 = 786,432 B/frame; 30×120 = 3600 frames; total = 2,831,155,200 B ≈ <strong>2.64 GiB</strong>.</li>
+              <li>1920×1080×2 = 4,147,200 B; ×60 = 248,832,000 B/s ≈ <strong>237 MiB/s</strong>.</li>
+            </ol>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ================= PYQ NEW ================= -->
+    <section id="pyq">
+      <h2>Past questions — new syllabus (ENCT 201)</h2>
+      <p>These are transcribed from the two new-syllabus papers that exist in the public archive: <strong>2081 Chaitra (Regular)</strong> and <strong>2082 Kartik (Back)</strong>. Both are 60 marks, 3 hours, attempt all.</p>
+
+      <div class="answer-ui">
+        <button class="btn" type="button" id="expandAll" data-state="closed">Expand all answers</button>
+        <span class="pill">Model answers are mine, not an official scheme</span>
+      </div>
+
+      <div class="note">
+        <span class="lbl">Pattern to notice immediately</span>
+        <p>In both papers, <strong>Question 1 is a display-system numerical</strong> — frame buffer, bandwidth or pixel time. If you can only revise one thing before the exam, revise that. The second half of Q1 in 2082 Kartik was a 3D-pipeline diagram.</p>
+      </div>
+
+      <h3>2081 Chaitra · Regular (Full Marks 60)</h3>
+      <div class="q">
+        <div class="q-head"><span class="q-src">Q1 · 2081 Chaitra</span><span class="q-marks">1 + 4 marks</span></div>
+        <p>(a) What is computer visualization?</p>
+        <p>(b) Calculate the frame-buffer size for a raster system recording a video for 1 minute with resolution 1280 × 1024, storing 24 bits per pixel, with a refresh rate of 25 fps.</p>
+        <details class="ans"><summary>Model answer</summary>
+          <div class="body">
+            <p><strong>(a)</strong> Computer visualization is the use of computer-generated images to represent data, measurements or abstract information so that humans can perceive patterns, structures and relationships that are not obvious in the raw numbers. It covers charts and graphs, scientific and medical imaging, simulation output and interactive 3D views. It differs from computer graphics in its purpose: graphics renders objects, visualization renders <em>data</em>.</p>
+            <p><strong>(b)</strong> Single frame = 1280 × 1024 × 24 bits = 31,457,280 bits = 3,932,160 B = <strong>3.75 MiB</strong>.<br>
+            Frames in one minute = 25 × 60 = 1500. Total storage = 1500 × 3.75 MiB = <strong>5,625 MiB ≈ 5.49 GiB</strong> (≈ 5.90 GB).<br>
+            Streaming rate = 3.75 MiB × 25 = <strong>93.75 MiB/s</strong>.</p>
+            <p class="small muted">Write the assumption: “frame buffer” may mean one screen (3.75 MiB) or the whole recording (5.49 GiB). Give both.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="q">
+        <div class="q-head"><span class="q-src">Q3(a) · 2081 Chaitra</span><span class="q-marks">4 marks</span></div>
+        <p>Suppose there is a rectangle whose coordinates are A(1,1), B(4,1), C(4,4), D(1,4) and the window coordinates are (2,2), (5,2), (5,5), (2,5) and the given viewport location is (0.5,0), (1,0), (1,0.5), (0,0.5). Calculate the viewing transformation.</p>
+        <details class="ans"><summary>Model answer</summary>
+          <div class="body">
+            <p>s<sub>x</sub> = (1 − 0.5)/(5 − 2) = 1/6; s<sub>y</sub> = (0.5 − 0)/(5 − 2) = 1/6.</p>
+            <div class="eq">x<sub>v</sub> = 0.5 + (x − 2)/6 &nbsp;&nbsp; y<sub>v</sub> = (y − 2)/6</div>
+            <p>Applying to the corners: A → (0.333, −0.167); B → (0.833, −0.167); C → (0.833, 0.333); D → (0.333, 0.333). Only C lies inside the viewport; the rest are clipped.</p>
+            <p>Clipping the rectangle to the window first gives (2,2), (4,2), (4,4), (2,4), which maps to (0.5, 0), (0.833, 0), (0.833, 0.333), (0.5, 0.333) — fully inside the viewport.</p>
+            <p class="small muted">Full working in <a href="#numericals">N10</a>.</p>
+          </div>
+        </details>
+      </div>
+
+      <h4>The rest of 2081 Chaitra — know what it tests</h4>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Q</th><th>Topic</th><th>Unit</th><th>Marks</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Computer visualization + frame-buffer numerical</td><td><strong>1</strong></td><td>1 + 4</td></tr>
+            <tr><td>2(a–c)</td><td>Midpoint circle decision parameter; boundary vs flood fill; Cohen–Sutherland clipping</td><td>2</td><td>2+5, 3, 4</td></tr>
+            <tr><td>3(a)</td><td>Window-to-viewport transformation</td><td><strong>1 / 3</strong></td><td>4</td></tr>
+            <tr><td>3(b–c)</td><td>Rotation about an arbitrary 3D axis; perspective projection; parallel vs oblique projection</td><td>3</td><td>5, 3</td></tr>
+            <tr><td>4</td><td>Hermite curve (cubic spline)</td><td>4</td><td>1 + 4</td></tr>
+            <tr><td>5</td><td>Back-face detection; Z-buffer and its limitation</td><td>5</td><td>1 + 4</td></tr>
+            <tr><td>6</td><td>Phong shading algorithm; fast Phong advantage</td><td>6</td><td>1 + 4</td></tr>
+            <tr><td>7</td><td>Raster animation; motion specification</td><td>7</td><td>2 + 5</td></tr>
+            <tr><td>8</td><td>Distributed scene rendering; AR vs VR vs MR</td><td>8</td><td>3 + 4</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>2082 Kartik · Back (Full Marks 60)</h3>
+      <div class="q">
+        <div class="q-head"><span class="q-src">Q1 · 2082 Kartik</span><span class="q-marks">3 + 2 marks</span></div>
+        <p>(a) Calculate the time required to display a pixel on a monitor of size 1024 × 768 with a refresh rate of 60 Hz.</p>
+        <p>(b) Draw the block diagram of the 3D viewing pipeline.</p>
+        <details class="ans"><summary>Model answer</summary>
+          <div class="body">
+            <p><strong>(a)</strong> Pixels per frame = 786,432. Pixels per second = 786,432 × 60 = 47,185,920.<br>
+            t<sub>pixel</sub> = 1 / 47,185,920 ≈ <strong>21.2 ns</strong>. (One frame = 16.67 ms; one line ≈ 21.7 µs.)</p>
+            <p><strong>(b)</strong> Draw six boxes with arrows:</p>
+            <div class="eq" style="white-space:pre; line-height:1.6">Model coordinates (MC)
+      ↓  M_model
+World coordinates (WC)
+      ↓  M_view
+Viewing / camera coordinates (VC)
+      ↓  M_proj
+Projection (parallel or perspective) → 2D
+      ↓  clip + perspective divide
+Normalised device coordinates (NDC)
+      ↓  M_viewport
+Device coordinates (DC) → rasterise → shaded pixels → display</div>
+            <p>Mention inside the drawing: back-face culling, hidden-surface removal (z-buffer), lighting/shading and clipping. That is what turns a bare diagram into a full-mark answer.</p>
+          </div>
+        </details>
+      </div>
+
+      <h4>The rest of 2082 Kartik</h4>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Q</th><th>Topic</th><th>Unit</th><th>Marks</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Pixel display time; 3D viewing pipeline block diagram</td><td><strong>1</strong></td><td>3 + 2</td></tr>
+            <tr><td>2(a–b)</td><td>Ellipse symmetry; Weiler–Atherton polygon clipping</td><td>2</td><td>2+5</td></tr>
+            <tr><td>3(a–c)</td><td>Composite 2D rotation + shear; reflection about y = x + 1; perspective projection and world → viewing</td><td>3 (pipeline overlap)</td><td>5, 4, 4</td></tr>
+            <tr><td>4</td><td>Space partitioning; polygon meshes</td><td>4</td><td>2 + 3</td></tr>
+            <tr><td>5</td><td>Image space vs object space; A-buffer method</td><td>5</td><td>3 + 3</td></tr>
+            <tr><td>6</td><td>Specular reflection; fast Phong shading</td><td>6</td><td>1 + 4</td></tr>
+            <tr><td>7</td><td>Anti-aliasing; morphing</td><td>7</td><td>1 + 4</td></tr>
+            <tr><td>8</td><td>VR system components; application of an AR system</td><td>8</td><td>5 + 2</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ================= PYQ OLD ================= -->
+    <section id="pyq-old">
+      <h2>Past questions — old syllabus (Computer Graphics)</h2>
+      <p>Before the 2080 curriculum, the equivalent subject was <strong>Computer Graphics (CT/EX 603)</strong>: 80 marks, 3 hours, attempt all. The Unit 1 material survived almost unchanged, and the old papers are still the best practice bank. Transcribed from the NCE combined scan (2079–2083); a few numbers were not legible in the scan and are marked.</p>
+
+      <div class="note warn">
+        <span class="lbl">Why old papers still matter</span>
+        <p>The new syllabus did not invent new physics. Questions such as <em>“compare raster and random scan”</em>, <em>“calculate frame-buffer size”</em> and <em>“explain the 3D viewing pipeline”</em> have been recycled for a decade. Only the paper length changed.</p>
+      </div>
+
+      <div class="q">
+        <div class="q-head"><span class="q-src">2083 Baishakh · Q1</span><span class="q-marks">4 marks</span></div>
+        <p>A raster display system has a resolution of 1280 × 1024 pixels. It uses 24 bits per pixel to store colour information. Calculate the total memory required for the frame buffer in MB. If the screen is refreshed at 60 frames per second, what is the data rate (in MB/s) required to refresh the display?</p>
+        <details class="ans"><summary>Model answer</summary>
+          <div class="body"><p>3.75 MiB (≈ 3.93 MB); refresh rate 225 MiB/s (≈ 236 MB/s). Full working in <a href="#numericals">N1</a>.</p></div>
+        </details>
+      </div>
+
+      <div class="q">
+        <div class="q-head"><span class="q-src">2083 Baishakh · Q9</span><span class="q-marks">3 + 3 marks</span></div>
+        <p>Why is OpenGL required? Explain about colour commands.</p>
+        <details class="ans"><summary>Model answer</summary>
+          <div class="body">
+            <p><strong>Why OpenGL:</strong> portability across operating systems and GPUs; hardware acceleration through a stable API; abstraction of geometry instead of pixels; large ecosystem and long-term support; interoperability with C/C++/Python/Java and windowing libraries such as GLFW and SDL2.</p>
+            <p><strong>Colour commands:</strong> <code>glColor3f(r,g,b)</code> sets the current colour (0.0–1.0); <code>glColor4f</code> adds alpha; <code>glClearColor</code> sets the background used by <code>glClear</code>; <code>glShadeModel(GL_FLAT/GL_SMOOTH)</code> chooses constant or interpolated shading; blending is enabled with <code>glEnable(GL_BLEND)</code> and <code>glBlendFunc</code>.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="q">
+        <div class="q-head"><span class="q-src">2082 Bhadra · Q1</span><span class="q-marks">2 + 2 marks</span></div>
+        <p>Is a scanned photograph a raster or vector graphic, and why? How long will it take to load a 1920 × 1080 frame buffer with 16 million colours if the transfer rate is 10 Mbps?</p>
+        <details class="ans"><summary>Model answer</summary>
+          <div class="body">
+            <p><strong>Raster.</strong> A scanner samples the photograph on a grid and stores an intensity/colour value per cell — a pixel matrix. A vector graphic would store geometric primitives (lines, curves); it cannot represent photographic detail economically.</p>
+            <p><strong>Time:</strong> 16M colours ⇒ 24 bpp; 1920 × 1080 × 3 = 6,220,800 B; 10 Mbps = 1.25 MB/s; t ≈ <strong>4.98 s</strong> (see <a href="#numericals">N4</a>).</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="q">
+        <div class="q-head"><span class="q-src">2082 Bhadra · Q9</span><span class="q-marks">3 + 3 marks</span></div>
+        <p>Explain callback function with example in OpenGL. Write the basic command to draw a pixel, line and polygon in OpenGL.</p>
+        <details class="ans"><summary>Model answer</summary>
+          <div class="body">
+            <p>A callback is an application function registered with the toolkit that the event loop invokes automatically — <code>glutDisplayFunc(display)</code>, <code>glutReshapeFunc</code>, <code>glutKeyboardFunc</code>. You do not call it; the framework does.</p>
+            <div class="eq" style="white-space:pre; line-height:1.5">glBegin(GL_POINTS);  glVertex2f(x, y);                 glEnd();  // pixel
+glBegin(GL_LINES);   glVertex2f(x1,y1); glVertex2f(x2,y2);  glEnd();  // line
+glBegin(GL_POLYGON); glVertex2f(x1,y1); glVertex2f(x2,y1);
+                     glVertex2f(x2,y2); glVertex2f(x1,y2);  glEnd();  // polygon</div>
+            <p class="small muted">A polygon drawn with <code>GL_POLYGON</code> must be convex; decompose concave shapes into triangles.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="q">
+        <div class="q-head"><span class="q-src">2081 Baishakh · Q1</span><span class="q-marks">1 + 2 marks</span></div>
+        <p>How does a raster display system generate images on a screen? If the total number of intensities achievable per pixel is 1024 and the resolution is 1024 × 800, what is the required frame-buffer size?</p>
+        <details class="ans"><summary>Model answer</summary>
+          <div class="body">
+            <p><strong>Image generation:</strong> the picture is stored as pixel intensities in the frame buffer; the video controller reads it row by row, and the electron beam (or panel driver) sweeps each scan line left to right, top to bottom, modulating intensity. Retraces return the beam, and the frame repeats at the refresh rate.</p>
+            <p><strong>Size:</strong> 1024 intensities ⇒ 10 bits/pixel; 1024 × 800 × 10 bits = 8,192,000 bits = <strong>1,024,000 B ≈ 1 MB</strong> (0.98 MiB). See <a href="#numericals">N5</a>.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="q">
+        <div class="q-head"><span class="q-src">2080 Bhadra · Q1</span><span class="q-marks">4 marks</span></div>
+        <p>Differentiate between raster-scan and random-scan display. If we want to resize a 1920 × 1080 image to one that is 1280 wide with the same aspect ratio, what would be the height of the resized image?</p>
+        <details class="ans"><summary>Model answer</summary>
+          <div class="body">
+            <p>Use the comparison table in <a href="#compare">Raster vs random</a> — representation, beam path, refresh, memory, realism, line quality, applications.</p>
+            <p><strong>Height:</strong> 1280 × 1080 ÷ 1920 = <strong>720</strong> pixels.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="q">
+        <div class="q-head"><span class="q-src">2080 Baishakh · Q1</span><span class="q-marks">3 + 3 marks</span></div>
+        <p>Define the terms pixel, resolution and pixel density. How much time is spent scanning each row of pixels during screen refresh of a raster system with resolution 640 × 480 whose refresh is 24 frames per second? Also calculate the access time per pixel.</p>
+        <details class="ans"><summary>Model answer</summary>
+          <div class="body">
+            <p><strong>Pixel:</strong> smallest addressable picture element. <strong>Resolution:</strong> total pixels (or pixel density, depending on usage). <strong>Pixel density:</strong> pixels per unit length (ppi/dpi).</p>
+            <p><strong>Row time:</strong> 1/(480 × 24) ≈ <strong>86.8 µs</strong>. <strong>Pixel access time:</strong> 1/(640 × 480 × 24) ≈ <strong>135.6 ns</strong>. See <a href="#numericals">N6</a>.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="q">
+        <div class="q-head"><span class="q-src">2080 Baishakh · Q10</span><span class="q-marks">6 marks</span></div>
+        <p>Write the importance of OpenGL in computer graphics. Write OpenGL syntax to draw a rectangle and a polygon using your own vertices.</p>
+        <details class="ans"><summary>Model answer</summary>
+          <div class="body">
+            <p><strong>Importance:</strong> cross-platform hardware-accelerated API; stable standard; abstracts the GPU; supports 2D and 3D primitives, transformations, lighting and textures; the foundation of WebGL and many engines.</p>
+            <div class="eq" style="white-space:pre; line-height:1.5">// rectangle (x1,y1) to (x2,y2)
+glBegin(GL_QUADS);
+  glVertex2f(x1,y1); glVertex2f(x2,y1);
+  glVertex2f(x2,y2); glVertex2f(x1,y2);
+glEnd();
+
+// polygon (n vertices)
+glBegin(GL_POLYGON);
+  glVertex2f(x1,y1); glVertex2f(x2,y2); glVertex2f(x3,y3);
+glEnd();</div>
+          </div>
+        </details>
+      </div>
+
+      <div class="q">
+        <div class="q-head"><span class="q-src">2079 Bhadra · Q1</span><span class="q-marks">4 marks</span></div>
+        <p>Consider a raster system with a resolution of 1920 × 1080. How much storage is required if 24 bits per pixel are to be stored? <span class="tag">scan wording partially illegible</span></p>
+        <details class="ans"><summary>Model answer</summary>
+          <div class="body"><p>2,073,600 pixels × 3 B = 6,220,800 B = <strong>5.93 MiB</strong> (≈ 6.22 MB). If the question also specifies a refresh rate, multiply by that rate to get bandwidth.</p></div>
+        </details>
+      </div>
+
+      <div class="q">
+        <div class="q-head"><span class="q-src">2079 Bhadra · Q9</span><span class="q-marks">2 + 4 marks</span></div>
+        <p>Why is OpenGL used? Write the basic command to draw a pixel, rectangle and polygon in OpenGL.</p>
+        <details class="ans"><summary>Model answer</summary>
+          <div class="body"><p>Same as the 2082 Bhadra Q9 answer above, with <code>GL_QUADS</code> for the rectangle and <code>GL_POLYGON</code> for the polygon.</p></div>
+        </details>
+      </div>
+
+      <div class="q">
+        <div class="q-head"><span class="q-src">2078 Bhadra · Q1</span><span class="q-marks">6 marks</span></div>
+        <p>Distinguish between raster and vector graphics with a suitable example.</p>
+        <details class="ans"><summary>Model answer</summary>
+          <div class="body">
+            <p><strong>Raster:</strong> pixel matrix with a fixed resolution; scaling degrades quality; large files at high resolution; ideal for photographs — e.g. a scanned photo or a JPEG.</p>
+            <p><strong>Vector:</strong> mathematical primitives (points, lines, curves, fills); resolution-independent; small files; ideal for logos, diagrams, fonts — e.g. an SVG logo that stays sharp at any size.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="q">
+        <div class="q-head"><span class="q-src">2078 Kartik · Q1</span><span class="q-marks">2 + 4 marks</span></div>
+        <p>What is computer graphics? Calculate the total memory required to store a 10-minute video on a 512 × 512 system with 24-bit true colour and a 30 fps refresh rate. <span class="tag">scan partially illegible</span></p>
+        <details class="ans"><summary>Model answer</summary>
+          <div class="body">
+            <p><strong>Definition:</strong> creation, storage, manipulation and display of models/pictures of objects using a computer.</p>
+            <p><strong>Memory:</strong> frame = 512 × 512 × 3 B = 786,432 B; frames = 30 × 600 = 18,000; total = 14,155,776,000 B ≈ <strong>13.18 GiB</strong> (≈ 14.16 GB).</p>
+            <p class="small muted">The frame rate in this scan was partly unreadable; the arithmetic above assumes 30 fps as stated.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="q">
+        <div class="q-head"><span class="q-src">2078 Kartik · Q10</span><span class="q-marks">2 + 4 marks</span></div>
+        <p>What is OpenGL? How can we draw a coloured line and polygon using OpenGL?</p>
+        <details class="ans"><summary>Model answer</summary>
+          <div class="body">
+            <p>OpenGL is a cross-platform API for 2D/3D rendering on the GPU. Set the colour with <code>glColor3f</code>, then wrap vertices in the right primitive:</p>
+            <div class="eq" style="white-space:pre; line-height:1.5">glColor3f(1,0,0);
+glBegin(GL_LINES); glVertex2f(0,0); glVertex2f(1,1); glEnd();
+
+glColor3f(0,0,1);
+glBegin(GL_POLYGON);
+  glVertex2f(0,0); glVertex2f(1,0); glVertex2f(1,1); glVertex2f(0,1);
+glEnd();</div>
+          </div>
+        </details>
+      </div>
+
+      <h3 id="freq">What repeats most in Unit 1</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Topic</th><th>Evidence</th><th>What to prepare</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Display-system numerical</strong></td><td>Q1 in 9 of the 10 papers transcribed</td><td>Frame-buffer size, bandwidth, pixel/row time, colour depth. See N1–N12.</td></tr>
+            <tr><td><strong>Raster vs random scan</strong></td><td>12× in the archive index; 2080 Bhadra, 2081 Baishakh, 2083 Baishakh and more</td><td>The 9-row comparison table, plus one diagram of each.</td></tr>
+            <tr><td><strong>3D viewing pipeline</strong></td><td>9× in the archive index; 2082 Kartik Q1(b)</td><td>Draw the 6-box chain and name every matrix.</td></tr>
+            <tr><td><strong>OpenGL basics</strong> (old pattern)</td><td>8 of the 10 transcribed papers had an OpenGL question worth 4–6 marks</td><td>Why OpenGL + primitives + colour commands + callback. Exact code blocks are above.</td></tr>
+            <tr><td><strong>Window-to-viewport</strong></td><td>2081 Chaitra Q3(a); classic 2D pipeline question</td><td>Equations, clipping-first order, aspect-ratio note.</td></tr>
+            <tr><td><strong>Pixel / resolution / aspect ratio</strong></td><td>2080 Baishakh Q1; 2080 Bhadra Q1</td><td>Definitions table + one resize calculation.</td></tr>
+            <tr><td><strong>History</strong></td><td>Assignment and short-answer staple; rarely a full 8-mark question</td><td>Five eras, five anchor dates, one significant milestone each.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted">“Archive index” counts come from the public PYQ catalogue (213 chapter-tagged questions, 2083–2070). The 10 transcribed papers are the ones linked in <a href="#sources">Sources</a>.</p>
+    </section>
+
+    <!-- ================= ASSIGNMENT ================= -->
+    <section id="assignment">
+      <h2>Assignment I — model answer outlines</h2>
+      <p>Your deck ends with Assignment I (submission date 2083-08). These are the four questions, with the structure a full-mark answer needs.</p>
+
+      <div class="card">
+        <h3>1 · Major milestones in the history of computer graphics</h3>
+        <p><strong>Open with the theme:</strong> graphics moved from “seeing computation” → “interacting with it” → “modelling reality” → “real-time everywhere”.</p>
+        <p><strong>Then the chain:</strong> CRT and Whirlwind/SAGE (1950s) → Sketchpad 1963 (interactive drawing, constraints) → 1970s 3D modelling, Gouraud/Phong shading, texture mapping, Utah teapot → 1980s workstations and standards (GKS, PHIGS) → 1992 OpenGL, 1995 Toy Story, Direct3D, GPUs → 2011 WebGL, mobile GPUs, ray tracing, AR/VR.</p>
+        <p><strong>Close with the trade-off:</strong> quality vs speed vs power vs accessibility.</p>
+      </div>
+
+      <div class="card">
+        <h3>2 · Compare raster-scan and random-scan display systems</h3>
+        <p>Use the table in <a href="#compare">Raster vs random</a>. For each system add: how it works (scan path), advantages, limitations and applications. A diagram of each display earns presentation marks.</p>
+        <p><strong>Verdict sentence:</strong> raster wins for realistic filled images; random wins for precise, sparse line drawings.</p>
+      </div>
+
+      <div class="card">
+        <h3>3 · The 2D viewing pipeline and window-to-viewport transformation</h3>
+        <p>Pipeline: world → window → clip → window-to-viewport → rasterise → display. Define window and viewport, then give both mapping equations and the matrix form. Add the aspect-ratio warning and one worked example (use N10).</p>
+      </div>
+
+      <div class="card">
+        <h3>4 · The 3D viewing pipeline</h3>
+        <p>Coordinate spaces: MC → WC → VC → projection → NDC → DC. Explain each transform, clipping against the view volume, parallel vs orthographic vs perspective projection, viewport mapping, rasterisation and shading. Mention hidden-surface removal (z-buffer) because a 3D pipeline without visibility is incomplete.</p>
+      </div>
+    </section>
+
+    <!-- ================= FORMULA ================= -->
+    <section id="formula">
+      <h2>Formula sheet</h2>
+      <div class="grid2">
+        <div class="formula">
+          <h3>Frame-buffer size</h3>
+          <div class="eq">bits = X × Y × bpp<br>bytes = bits ÷ 8<br>MiB = bytes ÷ 1024²</div>
+          <p>Memory for one screen.</p>
+        </div>
+        <div class="formula">
+          <h3>Refresh bandwidth</h3>
+          <div class="eq">B/s = frame bytes × refresh rate</div>
+          <p>Data the video controller must move per second.</p>
+        </div>
+        <div class="formula">
+          <h3>Pixel display time</h3>
+          <div class="eq">t<sub>pixel</sub> = 1 ÷ (X × Y × refresh)</div>
+          <p>Time available for one pixel.</p>
+        </div>
+        <div class="formula">
+          <h3>Row scan time</h3>
+          <div class="eq">t<sub>row</sub> = 1 ÷ (Y × refresh)</div>
+          <p>Time to sweep one scan line.</p>
+        </div>
+        <div class="formula">
+          <h3>Colour depth</h3>
+          <div class="eq">colours = 2<sup>bpp</sup><br>bpp = log₂(colours)</div>
+          <p>16M colours ⇒ 24 bpp; 1024 levels ⇒ 10 bpp.</p>
+        </div>
+        <div class="formula">
+          <h3>Window → viewport</h3>
+          <div class="eq">x<sub>v</sub> = x<sub>vmin</sub> + (x−x<sub>wmin</sub>)·s<sub>x</sub><br>s<sub>x</sub> = (x<sub>vmax</sub>−x<sub>vmin</sub>)/(x<sub>wmax</sub>−x<sub>wmin</sub>)</div>
+          <p>Same form for y. Keep s<sub>x</sub> = s<sub>y</sub> to avoid distortion.</p>
+        </div>
+        <div class="formula">
+          <h3>Aspect ratio</h3>
+          <div class="eq">AR = width ÷ height</div>
+          <p>Resizing: new height = new width ÷ AR.</p>
+        </div>
+        <div class="formula">
+          <h3>Interlacing</h3>
+          <div class="eq">frame rate = field rate ÷ 2</div>
+          <p>Two fields (even, odd lines) make one frame.</p>
+        </div>
+        <div class="formula">
+          <h3>Video storage</h3>
+          <div class="eq">total = frame bytes × fps × seconds</div>
+          <p>Recording, not just one buffer.</p>
+        </div>
+        <div class="formula">
+          <h3>Vector refresh</h3>
+          <div class="eq">refresh ≈ 1 ÷ (lines × time per line)</div>
+          <p>Random scan slows down as the drawing gets complex.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ONE-LINERS ================= -->
+    <section id="oneliners">
+      <h2>One-liners, viva and practical questions</h2>
+      <p>Practical 1 of the syllabus is “computations regarding raster graphics system — frame buffer size, colour manipulation, aspect ratio, refresh rate, resolution”. These are the questions that come with it.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Question</th><th>Answer</th></tr></thead>
+          <tbody>
+            <tr><td>Define pixel.</td><td>Smallest addressable element of a raster display.</td></tr>
+            <tr><td>Difference between bitmap and pixmap?</td><td>Bitmap = 1 bit per pixel (mono); pixmap = multiple bits per pixel (colour).</td></tr>
+            <tr><td>Why is refresh needed?</td><td>Phosphor glow decays; without redrawing, the image flickers and fades.</td></tr>
+            <tr><td>What is retrace?</td><td>Returning the beam to the start of the next line (horizontal) or to the top (vertical) with the beam off.</td></tr>
+            <tr><td>Advantage of interlacing?</td><td>Same apparent refresh with roughly half the bandwidth; reduced flicker on legacy video.</td></tr>
+            <tr><td>How many colours in 24-bit?</td><td>2²⁴ = 16,777,216 (true colour).</td></tr>
+            <tr><td>What is aliasing?</td><td>Jagged staircase on slanted edges because continuous geometry is sampled on a pixel grid.</td></tr>
+            <tr><td>What is a window?</td><td>The region of the world selected for display.</td></tr>
+            <tr><td>What is a viewport?</td><td>The region of the screen where that window is mapped.</td></tr>
+            <tr><td>Why does screen y point down?</td><td>Raster memory is addressed from the top-left row downward; the scan starts at the top.</td></tr>
+            <tr><td>What does the GPU do?</td><td>Executes many parallel vertex/fragment calculations for rendering.</td></tr>
+            <tr><td>What is a graphics API?</td><td>An interface that lets a program request drawing operations from the graphics hardware.</td></tr>
+            <tr><td>What is OpenGL's “state machine”?</td><td>Settings persist until changed; primitives use the current state.</td></tr>
+            <tr><td>Role of GLFW / SDL2?</td><td>Create a window and OpenGL context and deliver input events.</td></tr>
+            <tr><td>What is a callback?</td><td>A user function registered with the toolkit that the event loop calls automatically.</td></tr>
+            <tr><td>Orthographic vs perspective?</td><td>Parallel projectors, no foreshortening vs converging projectors, distant objects smaller.</td></tr>
+            <tr><td>What is a frame buffer?</td><td>Memory holding the colour/intensity of every pixel.</td></tr>
+            <tr><td>What limits resolution?</td><td>Panel hardware, memory size and bandwidth; not the software alone.</td></tr>
+            <tr><td>Why is the sky not a good vector image?</td><td>Photographic gradients need per-pixel colour, not geometry.</td></tr>
+            <tr><td>What is 3D without depth testing?</td><td>Surfaces painted in submission order — farther objects may hide nearer ones.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ================= MISTAKES ================= -->
+    <section id="mistakes">
+      <h2>Common mistakes that quietly cost marks</h2>
+      <ul>
+        <li><strong>Mixing bits, bytes and MB.</strong> 24 bpp does not mean 24 bytes. Convert before multiplying by the refresh rate.</li>
+        <li><strong>Assuming 1 MB = 1 MiB.</strong> State the convention; the numbers differ by 4.9%.</li>
+        <li><strong>Forgetting the video length.</strong> “Frame-buffer size” (one screen) and “storage for 1 minute of video” (1500 frames) are different answers.</li>
+        <li><strong>Mapping before clipping.</strong> Clip to the window first, then map; otherwise you map geometry that should not exist.</li>
+        <li><strong>Confusing window and viewport.</strong> Window = world; viewport = screen.</li>
+        <li><strong>Calling an API a modelling tool.</strong> OpenGL does not create models; Maya and Blender do.</li>
+        <li><strong>Calling a callback a normal function.</strong> The key point is <em>registration</em> and <em>automatic invocation</em>.</li>
+        <li><strong>Drawing a 3D pipeline without projection or visibility.</strong> Both are required for full marks.</li>
+        <li><strong>History answers without significance.</strong> A date alone earns little; “what changed because of it” earns the mark.</li>
+        <li><strong>Skipping units in the final line.</strong> “3.75” is not an answer; “3.75 MiB” is.</li>
+      </ul>
+    </section>
+
+    <!-- ================= REVISION ================= -->
+    <section id="revise">
+      <h2>Final revision checklist</h2>
+      <p>Progress: <span id="checkCount">0 / 12</span> — saved in this browser.</p>
+      <ul class="check">
+        <li><input type="checkbox" id="c1"><label for="c1">I can define computer graphics, visualization, image processing and computer vision, and say how they differ.</label></li>
+        <li><input type="checkbox" id="c2"><label for="c2">I can draw the five eras of graphics history and name one milestone and its significance for each.</label></li>
+        <li><input type="checkbox" id="c3"><label for="c3">I can describe raster scanning, horizontal/vertical retrace and interlacing.</label></li>
+        <li><input type="checkbox" id="c4"><label for="c4">I can compare raster and random scan across at least eight bases.</label></li>
+        <li><input type="checkbox" id="c5"><label for="c5">I can compute frame-buffer size, bandwidth and pixel time without notes.</label></li>
+        <li><input type="checkbox" id="c6"><label for="c6">I know the difference between bitmap and pixmap, and how bit depth maps to colour count.</label></li>
+        <li><input type="checkbox" id="c7"><label for="c7">I can explain LCD, LED, OLED and plasma, and choose one for a given use case.</label></li>
+        <li><input type="checkbox" id="c8"><label for="c8">I can describe stereoscopic displays, autostereoscopy and HMDs.</label></li>
+        <li><input type="checkbox" id="c9"><label for="c9">I can name the coordinate spaces and convert between Cartesian and screen conventions.</label></li>
+        <li><input type="checkbox" id="c10"><label for="c10">I can explain GKS, PHIGS, OpenGL, DirectX and WebGL, and distinguish API vs tool vs engine.</label></li>
+        <li><input type="checkbox" id="c11"><label for="c11">I can draw and explain both pipelines and derive the window-to-viewport equations.</label></li>
+        <li><input type="checkbox" id="c12"><label for="c12">I can answer the 2081 Chaitra and 2082 Kartik Unit 1 questions in under 12 minutes.</label></li>
+      </ul>
+    </section>
+
+    <!-- ================= SOURCES ================= -->
+    <section id="sources">
+      <h2>Sources</h2>
+      <div class="card">
+        <h3>Documents used</h3>
+        <ul>
+          <li><strong>Syllabus</strong> — <em>CT 201 Computer Graphics and Visualization</em>, TU/IOE, 2024: <a href="https://portal.tu.edu.np/downloads/2025_10_09_19_14_38.pdf" target="_blank" rel="noopener">portal.tu.edu.np</a>; the copy in this folder matches it.</li>
+          <li><strong>New-syllabus papers</strong> — 2081 Chaitra (Regular) and 2082 Kartik (Back), NCE archive collection (2 pages): <a href="https://drive.google.com/file/d/1fS4HnfjkCiY1p-3zQFxZwnXcQsPKkw0R/view" target="_blank" rel="noopener">Drive</a> · mirror <a href="https://res.cloudinary.com/dbfo8ibyu/raw/upload/ioe-papers/3rd-sem/3rd-sem_Computer%20Graphics%20and%20Visualization.pdf" target="_blank" rel="noopener">Cloudinary</a>.</li>
+          <li><strong>Old-syllabus papers</strong> — 2079–2083 <em>Computer Graphics</em>, NCE combined collection (26 pages): <a href="https://drive.google.com/file/d/1beeHL3xnGEGdrMxvWRM1KH5xzoMHvF6L/view" target="_blank" rel="noopener">Drive</a>.</li>
+          <li><strong>Question index and frequency counts</strong> — <a href="https://subeshyadav.com.np/ioe/subjects/computer-graphics" target="_blank" rel="noopener">subeshyadav.com.np/ioe</a> (213 chapter-tagged questions) and <a href="https://ioe.santoshb.com.np/courses/computer-graphics-and-visualization/old-questions" target="_blank" rel="noopener">IOE Student Hub</a>.</li>
+          <li><strong>Textbook</strong> — <em>Insight on Computer Graphics</em> (scanned copy in this folder), chapters 1–9.</li>
+          <li><strong>Slides</strong> — <em>FINAL_UNIT@1.pptx</em> and <em>FINAL_UNIT@1.1.pptx</em> in this folder.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Accuracy notes</h3>
+        <ul>
+          <li>Question text was transcribed from scans. Where OCR was unclear, the item is tagged “scan partially illegible” rather than silently reconstructed.</li>
+          <li>Model answers are written for study; they are not endorsed by IOE or the examiners.</li>
+          <li>Only two new-syllabus papers are publicly available, so any claim about the new pattern is based on those two — check with your own batch's papers.</li>
+          <li>If your syllabus copy differs from the PDF above, the PDF wins; tell me and I'll correct the page.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  var saved=localStorage.getItem('cgv-theme');
+  if(saved){root.setAttribute('data-theme',saved);}
+  else if(window.matchMedia('(prefers-color-scheme: dark)').matches){root.setAttribute('data-theme','dark');}
+  document.getElementById('themeBtn').addEventListener('click',function(){
+    var next=root.getAttribute('data-theme')==='dark'?'light':'dark';
+    root.setAttribute('data-theme',next);
+    localStorage.setItem('cgv-theme',next);
+  });
+
+  // reading progress
+  var bar=document.getElementById('progress');
+  function onScroll(){
+    var h=document.documentElement;
+    var max=h.scrollHeight-h.clientHeight;
+    bar.style.width=(max>0?(h.scrollTop/max)*100:0)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+
+  // scroll spy
+  var links=[].slice.call(document.querySelectorAll('.toc a[href^="#"]'));
+  var map={};
+  links.forEach(function(a){ map[a.getAttribute('href').slice(1)]=a; });
+
+  // On a phone the long TOC would push the content a full screen down: start it collapsed.
+  var tocBox=document.querySelector('.tocbox');
+  if(tocBox){
+    var narrow=function(){ return window.matchMedia('(max-width:760px)').matches; };
+    if(narrow()){ tocBox.removeAttribute('open'); }
+    links.forEach(function(a){ a.addEventListener('click',function(){ if(narrow()){ tocBox.removeAttribute('open'); } }); });
+  }
+  var targets=[].slice.call(document.querySelectorAll('section[id]'));
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          links.forEach(function(l){l.classList.remove('active');});
+          var a=map[e.target.id];
+          if(a){a.classList.add('active');}
+        }
+      });
+    },{rootMargin:'-20% 0px -70% 0px'});
+    targets.forEach(function(t){io.observe(t);});
+  }
+
+  // expand all answers
+  var ea=document.getElementById('expandAll');
+  if(ea){
+    ea.addEventListener('click',function(){
+      var open=ea.dataset.state!=='open';
+      [].forEach.call(document.querySelectorAll('details.ans'),function(d){ d.open=open; });
+      ea.dataset.state=open?'open':'closed';
+      ea.textContent=open?'Collapse all answers':'Expand all answers';
+    });
+  }
+
+  // checklist persistence
+  var boxes=[].slice.call(document.querySelectorAll('.check input[type=checkbox]'));
+  var counter=document.getElementById('checkCount');
+  function updateCount(){
+    if(!counter) return;
+    counter.textContent=boxes.filter(function(b){return b.checked;}).length+' / '+boxes.length;
+  }
+  boxes.forEach(function(b,i){
+    var key='cgv-rev-'+i;
+    if(localStorage.getItem(key)==='1'){ b.checked=true; b.closest('li').classList.add('done'); }
+    b.addEventListener('change',function(){
+      localStorage.setItem(key,b.checked?'1':'0');
+      b.closest('li').classList.toggle('done',b.checked);
+      updateCount();
+    });
+  });
+  updateCount();
+})();
+</script>
+</body>
+</html>

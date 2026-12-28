@@ -1,0 +1,12 @@
+# Scraper (excluded per request)
+Scraper/
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+*.tmp
+*.part
+__pycache__/
+
+# Python
+*.pyc

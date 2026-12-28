@@ -1,0 +1,50 @@
+.model small
+.stack 100
+.data
+max db 150
+act db ?
+str db 150 dup ('$')
+pst db 'enter string:$'
+row db 12
+col db 40  
+.code
+main proc far
+    mov ax,@data
+    mov ds,ax 
+    
+    mov ah,09h
+    lea dx,pst
+    int 21h
+    
+    mov ah,0ah
+    lea dx,max
+    int 21h 
+    
+    lea si,str
+  lup:mov al,[si]
+    cmp al,'$'
+    je end
+    cmp al,' '
+    je lx
+    mov ah,02h
+    mov dh,row
+    mov dl,col
+    int 10h
+    mov ah,09h
+    mov bl,07
+    mov cx,1
+    int 10h 
+    inc col
+ l2:inc si 
+    jmp lup
+ lx:inc row 
+    mov col,40
+    inc si
+    jmp lup
+     
+end:mov ax,4c00h
+    int 21h
+    main endp
+end main
+
+

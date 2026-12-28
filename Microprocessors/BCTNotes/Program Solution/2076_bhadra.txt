@@ -1,0 +1,71 @@
+
+.model small
+.stack 100
+.data 
+st db 'enter a single digit number:$'   
+num db ? 
+ten dw 10 
+count db 1
+                                    
+.code
+main proc far
+    mov ax,@data
+    mov ds,ax 
+    
+    mov ah,09h 
+    lea dx,st
+    int 21h 
+    
+    mov ah,01h
+    int 21h     ; al ma data
+    sub al,30h
+    mul ten
+    mov num,al 
+    
+   
+    
+    mov ah,01h
+    int 21h
+    sub al,30h
+    add num,al
+     
+    
+    mov ax,00h
+    int 10h
+    
+    
+    mov bh,0ah
+ l4:mov ah,00h
+    mov al,num
+    mul count
+    inc count
+    
+    
+    mov cx,00h
+ l1:mov dx,00h
+    div ten
+    add dl,30h
+    push dx
+    inc cx
+    cmp ax,00h
+    jnz l1
+    l3:pop dx
+    mov ah,02h
+    int 21h
+    loop l3
+    
+    mov ah,02h
+    mov dl,0ah
+    int 21h
+    mov dl,0dh
+    int 21h 
+    
+    dec bh
+    jnz l4
+    
+    
+    mov ax,4c00h
+    int 21h
+    main endp
+end main
+

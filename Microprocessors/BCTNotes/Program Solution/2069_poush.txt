@@ -1,0 +1,78 @@
+.model small
+.stack 32h
+.data
+max db 150
+act db ?
+string db 150 dup('$')
+pst1 db 'enter a string:$'
+pst2 db 'aeiouAEIOU$'
+count dw 0 
+ten dw 10
+
+.code
+main proc far
+    mov ax,@data
+    mov ds,ax 
+    
+    mov ah,09h
+    lea dx,pst1
+    int 21h
+    
+    mov ah,0ah
+    lea dx,max
+    int 21h
+    
+    
+  
+    lea si,string
+  l2:mov cl,10
+    lea di,pst2
+     mov al,[si]
+     cmp al,'$'
+     je end
+   l1: cmp al,[di]
+    jne n1
+    inc count
+    jmp n2 
+    n1:inc di
+    dec cl
+    jnz l1
+   n2: inc si
+   jmp l2
+   
+    
+   end: mov ax,00h
+    int 10h
+    
+    mov ah,09h
+    lea dx,string
+    int 21h 
+    
+    mov ah,02h
+    mov dl,0ah
+    int 21h
+    mov dl,0dh
+    int 21h
+     
+    mov cx,00h
+    mov ax,count
+    lx:mov dx,000h
+    div ten
+    add dl,30h
+    inc cx
+    push dx 
+    cmp ax,0h
+    jne lx 
+   ll: pop dx
+    mov ah,02h
+    int 21h
+    loop ll
+    
+    mov ax,4c00h
+    int 21h
+    main endp
+end main
+    
+    
+    
+    
