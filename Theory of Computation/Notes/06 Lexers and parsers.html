@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>From characters to a parse tree · ENCT 203</title>
+  <link rel="stylesheet" href="../../assets/desk.css">
+</head>
+<body>
+<main class="reading wrap">
+  <a class="back" href="../../index.html#ENCT203/6">← Theory of Computation</a>
+  <p class="eyebrow">ENCT 203 · Unit 6</p>
+  <h1>From characters to a parse tree</h1>
+<p>Trace the expression <code>sum + 24 * x</code> through a small compiler. The lexer groups characters into tokens. The parser checks their order and builds structure.</p>
+  <h2>Recognise tokens with a DFA</h2>
+  <p>From the start state, a letter enters the identifier state, which loops on letters or digits. A digit at the start enters the integer state, which loops on digits. Both states accept. Emit the longest match when no transition applies, then start the next token. Treat spaces as separators and operators as single tokens.</p>
+  <p>The result is <code>ID(sum) PLUS INT(24) TIMES ID(x)</code>. The lexer has no need to decide which operator binds more tightly.</p>
+  <h2>Encode precedence in a grammar</h2>
+  <pre>E → T E′
+E′ → + T E′ | ε
+T → F T′
+T′ → * F T′ | ε
+F → ID | INT | ( E )</pre>
+  <p>In a top-down parse, expand E into a term and a tail. The first term consumes <code>sum</code>. The plus sign starts the next term, which consumes <code>24 * x</code> before returning. The root operation is addition.</p>
+  <p>A bottom-up parser shifts input and reduces matching right-hand sides to nonterminals. For example, it can reduce <code>INT</code> to F. Reductions reconstruct a rightmost derivation in reverse.</p>
+  <details><summary>Where does “sum + * x” fail?</summary><p>Every token is valid, so the lexer succeeds. After the plus sign the parser expects a term starting with an identifier, integer or opening parenthesis. The multiplication sign makes this a syntax error.</p></details>
+  <a class="back" href="../../index.html#practice/ENCT203">Practise this subject →</a>
+</main>
+</body>
+</html>

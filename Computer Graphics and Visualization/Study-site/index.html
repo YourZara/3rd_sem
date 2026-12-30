@@ -157,6 +157,15 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:16px; justify-content:space-betwe
   body{background:#fff}
   .card,.unit{box-shadow:none}
 }
+@media(max-width:720px){
+  .topbar .bar,.topbar .wrap{gap:8px;padding:0 12px}
+  .topbar .brand>span:last-child{display:none}
+  .topbar .nav{flex:1;justify-content:space-between;gap:2px}
+  .topbar .nav a{white-space:nowrap;font-size:.85rem;padding:9px 7px}
+  .topbar .nav a[href^="unit"]:not([href*="#"]){display:block}
+  .topbar .iconbtn{flex:none}
+  .hero{padding:28px 0}
+}
 </style>
 </head>
 <body>
@@ -164,7 +173,7 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:16px; justify-content:space-betwe
 
 <header class="topbar">
   <div class="wrap">
-    <a class="brand" href="index.html">
+    <a class="brand" href="../../index.html#ENCT201" aria-label="Back to WRC graphics guide">
       <span class="logo" aria-hidden="true">CG</span>
       <span>CGV Companion<small>ENCT 201 · IOE</small></span>
     </a>
@@ -184,13 +193,9 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:16px; justify-content:space-betwe
 
     <!-- ============ HERO ============ -->
     <section class="hero">
-      <span class="eyebrow">IOE · Tribhuvan University · New Course (2080)</span>
+      <a href="../../index.html#ENCT201">← All graphics units</a>
       <h1>Computer Graphics &amp;<br><span class="grad">Visualization</span></h1>
-      <p class="lede">
-        A study companion that actually covers the exam. Built from your course slide deck,
-        the <em>Insight on Computer Graphics</em> textbook, and <strong>real IOE board papers</strong> —
-        with every written unit expanded, worked numericals, and past questions with model answers.
-      </p>
+      <p class="lede">Work through display calculations and raster algorithms in Units 1 and 2. The lessons include worked examples, selected exam questions and self-checks.</p>
       <ul class="chips">
         <li class="chip">Code <b>ENCT 201</b></li>
         <li class="chip">Year <b>II / Part I</b></li>
@@ -198,65 +203,13 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:16px; justify-content:space-betwe
         <li class="chip">Theory <b>60</b> + Internal <b>40</b></li>
         <li class="chip">Pass <b>24/60</b></li>
       </ul>
-      <div class="cta">
-        <a class="btn btn-primary" href="unit2.html">Open Unit 2 — Raster Graphics &amp; Algorithms →</a>
-        <a class="btn btn-ghost" href="unit1.html">Unit 1 — Introduction</a>
-      </div>
+
     </section>
 
-    <svg class="hero-art" viewBox="0 0 300 300" aria-hidden="true">
-      <defs>
-        <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#6366f1"/><stop offset="1" stop-color="#06b6d4"/>
-        </linearGradient>
-      </defs>
-      <rect x="24" y="60" width="252" height="160" rx="14" fill="url(#g1)" opacity=".12" stroke="#6366f1" stroke-opacity=".5"/>
-      <rect x="38" y="74" width="224" height="118" rx="8" fill="none" stroke="#6366f1" stroke-opacity=".55"/>
-      <path d="M60 170 L110 100 L160 150 L210 88" fill="none" stroke="url(#g1)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-      <circle cx="110" cy="100" r="7" fill="#6366f1"/>
-      <circle cx="160" cy="150" r="7" fill="#06b6d4"/>
-      <circle cx="210" cy="88" r="7" fill="#8b5cf6"/>
-      <rect x="110" y="230" width="80" height="10" rx="5" fill="#6366f1" opacity=".35"/>
-      <rect x="86" y="246" width="128" height="8" rx="4" fill="#06b6d4" opacity=".3"/>
-    </svg>
 
-    <!-- ============ WHAT'S INSIDE ============ -->
+
+
     <section>
-      <div class="section-head">
-        <div>
-          <div class="kicker">What this is</div>
-          <h2>Three things a slide deck can't give you</h2>
-        </div>
-      </div>
-      <div class="grid grid-3">
-        <article class="card">
-          <span class="num">01</span>
-          <h3>Fully written notes</h3>
-          <p>Every syllabus point of Units 1 and 2 expanded into exam-ready explanations — definitions, tables, diagrams and "why it matters" — not bullet fragments.</p>
-        </article>
-        <article class="card">
-          <span class="num">02</span>
-          <h3>Solved numericals</h3>
-          <p>Frame-buffer size, refresh bandwidth, pixel display time, colour depth, aspect ratio and window-to-viewport mapping — each worked step by step.</p>
-        </article>
-        <article class="card">
-          <span class="num">03</span>
-          <h3>Real past questions</h3>
-          <p>2081–2083 board papers transcribed and answered, plus old-syllabus <em>Computer Graphics</em> papers, with a topic-frequency table so you know what repeats.</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- ============ UNIT ROADMAP ============ -->
-    <section id="units">
-      <div class="section-head">
-        <div>
-          <div class="kicker">Syllabus map</div>
-          <h2>Eight units, one built at a time</h2>
-          <p>Units 1 and 2 are written. Unit 2 is a self-contained 12–14-mark question in both new-syllabus papers, so it was the obvious second build. The rest are queued; nothing here pretends to be finished.</p>
-        </div>
-      </div>
-
       <div class="units">
         <a class="unit ready" href="unit1.html">
           <span class="n">1</span>
@@ -276,84 +229,10 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:16px; justify-content:space-betwe
           <span class="badge ready">Ready</span>
         </a>
 
-        <div class="unit">
-          <span class="n">3</span>
-          <div>
-            <h3>2D &amp; 3D Coordinate Systems &amp; Viewing Transformations</h3>
-            <p class="topics">2D/3D transforms · composite matrices · window-to-viewport · parallel &amp; perspective projection</p>
-          </div>
-          <span class="badge soon">Queued</span>
-        </div>
-
-        <div class="unit">
-          <span class="n">4</span>
-          <div>
-            <h3>Curve and Surface Modelling</h3>
-            <p class="topics">Parametric cubic curves · splines · Bézier · polygon/vertex/edge tables · surface normals</p>
-          </div>
-          <span class="badge soon">Queued</span>
-        </div>
-
-        <div class="unit">
-          <span class="n">5</span>
-          <div>
-            <h3>Visible Surface Determination</h3>
-            <p class="topics">Image space vs object space · back-face detection · Z-buffer · A-buffer · scan-line</p>
-          </div>
-          <span class="badge soon">Queued</span>
-        </div>
-
-        <div class="unit">
-          <span class="n">6</span>
-          <div>
-            <h3>Illumination and Surface Rendering</h3>
-            <p class="topics">Ambient / diffuse / specular · Phong model · constant, Gouraud, Phong, fast Phong shading</p>
-          </div>
-          <span class="badge soon">Queued</span>
-        </div>
-
-        <div class="unit">
-          <span class="n">7</span>
-          <div>
-            <h3>Computer Animation and Visualization</h3>
-            <p class="topics">Animation functions · raster animation · key frames · direct motion · goal-directed · kinematics</p>
-          </div>
-          <span class="badge soon">Queued</span>
-        </div>
-
-        <div class="unit">
-          <span class="n">8</span>
-          <div>
-            <h3>Latest Trends</h3>
-            <p class="topics">Interactive visualization · distributed rendering · AR / VR / MR · real-time graphics · games</p>
-          </div>
-          <span class="badge soon">Queued</span>
-        </div>
       </div>
     </section>
 
-    <!-- ============ EXAM DATA ============ -->
-    <section>
-      <div class="section-head">
-        <div>
-          <div class="kicker">Where the marks live</div>
-          <h2>Chapter weight, from 213 catalogued questions</h2>
-          <p>Occurrence counts across IOE papers (2083–2070) for this subject, as indexed by the public PYQ archive. Use it to decide what to revise first — not as a promise about your paper.</p>
-        </div>
-      </div>
-
-      <div class="stats">
-        <div class="stat"><b>45</b><span>Introduction &amp; Application (21%)</span></div>
-        <div class="stat"><b>39</b><span>Raster Algorithms</span></div>
-        <div class="stat"><b>38</b><span>Curve &amp; Surface</span></div>
-        <div class="stat"><b>32</b><span>Coordinate Systems</span></div>
-      </div>
-
-      <div class="note" style="margin-top:20px">
-        <p><strong>What this means for Unit 1:</strong> it carries the single largest share of chapter-tagged questions, and in <em>both</em> available new-syllabus papers <strong>Question 1 was a display-system numerical</strong> (frame-buffer size / pixel display time). That is the highest-value thing on this page.</p>
-      </div>
-    </section>
-
+    <p><a href="../Papers/ENCT%20201%20-%20Exam%20scans.pdf">All four exam sittings</a> · <a href="../Presentation/index.html">Ellipse presentations</a></p>
     <!-- ============ BOOK TOC ============ -->
     <section>
       <div class="section-head">
@@ -370,17 +249,17 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:16px; justify-content:space-betwe
           <tbody>
             <tr><td>Chapter 1</td><td>Introduction and Application</td><td>Unit 1</td><td class="mono">Written</td></tr>
             <tr><td>Chapter 2</td><td>Scan Conversion</td><td>Unit 2</td><td class="mono">Written</td></tr>
-            <tr><td>Chapter 3</td><td>Two-Dimensional Transformations</td><td>Unit 3</td><td class="muted">Queued</td></tr>
-            <tr><td>Chapter 4</td><td>Three-Dimensional Transformations</td><td>Unit 3</td><td class="muted">Queued</td></tr>
-            <tr><td>Chapter 5</td><td>Curve Modelling</td><td>Unit 4</td><td class="muted">Queued</td></tr>
-            <tr><td>Chapter 6</td><td>Surface Modelling</td><td>Unit 4</td><td class="muted">Queued</td></tr>
-            <tr><td>Chapter 7</td><td>Visible Surface Determination</td><td>Unit 5</td><td class="muted">Queued</td></tr>
-            <tr><td>Chapter 8</td><td>Illumination and Surface Rendering</td><td>Unit 6</td><td class="muted">Queued</td></tr>
+            <tr><td>Chapter 3</td><td>Two-Dimensional Transformations</td><td>Unit 3</td><td><a href="../../index.html#ENCT201/3">Study guide</a></td></tr>
+            <tr><td>Chapter 4</td><td>Three-Dimensional Transformations</td><td>Unit 3</td><td><a href="../../index.html#ENCT201/3">Study guide</a></td></tr>
+            <tr><td>Chapter 5</td><td>Curve Modelling</td><td>Unit 4</td><td><a href="../../index.html#ENCT201/4">Study guide</a></td></tr>
+            <tr><td>Chapter 6</td><td>Surface Modelling</td><td>Unit 4</td><td><a href="../../index.html#ENCT201/4">Study guide</a></td></tr>
+            <tr><td>Chapter 7</td><td>Visible Surface Determination</td><td>Unit 5</td><td><a href="../../index.html#ENCT201/5">Study guide</a></td></tr>
+            <tr><td>Chapter 8</td><td>Illumination and Surface Rendering</td><td>Unit 6</td><td><a href="../../index.html#ENCT201/6">Study guide</a></td></tr>
             <tr><td>Chapter 9</td><td>Introduction to OpenGL</td><td>Unit 1 + labs</td><td class="muted">Partly covered</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="small muted" style="margin-top:10px">Chapter list read from the scanned copy of <em>Insight on Computer Graphics</em> in this folder. That PDF is an image-only scan (no text layer), which is why this companion exists.</p>
+      <p class="small muted" style="margin-top:10px">Chapter list read from the scanned copy of <a href="../Books/Insight%20on%20Computer%20Graphics.pdf">Insight on Computer Graphics</a>. That PDF is an image-only scan (no text layer), which is why this companion exists.</p>
     </section>
 
     <!-- ============ STUDY PLAN ============ -->
@@ -419,38 +298,10 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:16px; justify-content:space-betwe
       </div>
     </section>
 
-    <!-- ============ HONESTY ============ -->
-    <section>
-      <div class="section-head">
-        <div>
-          <div class="kicker">Trust, but verify</div>
-          <h2>What is verified and what is not</h2>
-        </div>
-      </div>
-      <div class="grid grid-2">
-        <div class="card">
-          <h3>✅ Verified</h3>
-          <ul>
-            <li>Syllabus text — official TU/IOE PDF (2024).</li>
-            <li>New-syllabus papers — 2081 Chaitra (Regular) and 2082 Kartik (Back), read from the paper scans.</li>
-            <li>Old-syllabus papers — 2079–2083, transcribed from the NCE combined scan.</li>
-            <li>All arithmetic — recomputed and unit-checked.</li>
-          </ul>
-        </div>
-        <div class="card">
-          <h3>⚠️ Honest limits</h3>
-          <ul>
-            <li>Only two new-syllabus papers are publicly archived, so "frequency" for the new pattern rests on two papers.</li>
-            <li>Old papers are OCR'd scans; a few numbers were illegible and are marked as such.</li>
-            <li>Model answers are mine, not official marking schemes.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
 
     <section>
-      <div class="note warn">
-        <p><strong>Before your exam:</strong> your college may follow the exact syllabus PDF in this folder. Check the code on your admit card — <code>ENCT 201</code> (new) vs <code>CT 603 / EX 603</code> (old) tells you which paper pattern you will get: 60 marks, 3 hrs, attempt all, versus 80 marks, 3 hrs.</p>
+      <div class="note">
+        <p>The worked papers cover 2081 Chaitra and 2082 Kartik. Use the 2082 Chaitra and 2083 Kartik scans for timed practice. Older questions use an earlier syllabus. Check the <a href="../ENCT%20201%20-%20Computer%20Graphics%20and%20Visualization.pdf">ENCT 201 syllabus</a> for current scope.</p>
       </div>
     </section>
   </div>
@@ -459,21 +310,23 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:16px; justify-content:space-betwe
 <footer>
   <div class="wrap">
     <span>Independent study companion · not affiliated with IOE or TU.</span>
-    <span>Built Dec 2026 · <a href="unit1.html#sources">Sources</a></span>
+    <span><a href="../../index.html">WRC Study Desk</a> · <a href="unit1.html#sources">Sources</a></span>
   </div>
 </footer>
 
 <script>
 (function(){
   var root=document.documentElement;
-  var saved=localStorage.getItem('cgv-theme');
+  function readSetting(key){try{return localStorage.getItem(key)}catch{return null}}
+  function writeSetting(key,value){try{localStorage.setItem(key,value)}catch{}}
+  var saved=readSetting('cgv-theme');
   if(saved){root.setAttribute('data-theme',saved);}
   else if(window.matchMedia('(prefers-color-scheme: dark)').matches){root.setAttribute('data-theme','dark');}
   var btn=document.getElementById('themeBtn');
   btn.addEventListener('click',function(){
     var next=root.getAttribute('data-theme')==='dark'?'light':'dark';
     root.setAttribute('data-theme',next);
-    localStorage.setItem('cgv-theme',next);
+    writeSetting('cgv-theme',next);
   });
 })();
 </script>

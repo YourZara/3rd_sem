@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Why does the mountain label drift? · ENCT 201</title>
+  <link rel="stylesheet" href="../../assets/desk.css">
+</head>
+<body>
+<main class="reading wrap">
+  <a class="back" href="../../index.html#ENCT201/8">← Computer Graphics and Visualization</a>
+  <p class="eyebrow">ENCT 201 · Unit 8</p>
+  <h1>Why does the mountain label drift?</h1>
+<p>Imagine an app that labels Machhapuchhre in a live camera view. When you pan the phone, the mountain moves across the screen. A label drawn at a fixed pixel stays behind.</p>
+  <h2>From world coordinates to screen pixels</h2>
+  <p>Represent the summit by a point in the world. Use the camera pose to express that point relative to the camera, project it through the camera model, then map the result into the viewport. Update the pose every frame. A stale pose produces a visible offset even if the projection is correct.</p>
+  <h2>AR, VR and mixed reality</h2>
+  <ul>
+    <li><b>Augmented reality</b> adds the summit label to a real camera image.</li>
+    <li><b>Virtual reality</b> places the viewer inside a simulated landscape. Head motion changes the virtual camera.</li>
+    <li><b>Mixed reality</b> can anchor a virtual terrain model to a real table. A depth map lets a hand hide the part of the model behind it.</li>
+  </ul>
+  <h2>What fits in one frame?</h2>
+  <p>At 60 frames per second the frame interval is 1,000 / 60 ≈ 16.67 ms. If tracking, rendering and composition run sequentially and take 5, 10 and 4 ms, the frame takes 19 ms. Reducing rendering to 7 ms brings the total to 16 ms.</p>
+  <p>A distributed renderer can split the image into tiles and combine the results. In a four-tile run taking 5, 5, 6 and 12 ms in parallel, the last tile determines the wait. Adding 3 ms for transfer and composition gives 15 ms before any tracking cost.</p>
+  <details><summary>Try it at 90 frames per second</summary><p>The interval shrinks to 11.11 ms. A 15 ms render misses the budget. Try lowering detail in distant terrain, rebalancing the tiles or reducing transfer time. Measure again during a fast pan.</p></details>
+  <a class="back" href="../../index.html#practice/ENCT201">Practise this subject →</a>
+</main>
+</body>
+</html>

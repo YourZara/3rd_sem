@@ -1,96 +1,51 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Study desk · IOE WRC BCT</title>
-<style>
-:root{color-scheme:light dark;--paper:#fff;--bg:#f6f7fb;--line:#dee2ef;--ink:#192239;--sub:#52617a;--blue:#4742cc;--soft:#eeefff;--hover:#f6f7ff;--green:#087865}
-@media(prefers-color-scheme:dark){:root{--paper:#1b2132;--bg:#111522;--line:#333d54;--ink:#f5f6ff;--sub:#bbc5db;--blue:#b2b3ff;--soft:#313560;--hover:#262e46;--green:#69dec3}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
-main,header,footer{width:min(1080px,93%);margin:auto}
-header,.row,nav,.actions,.cardtop,.filters{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-header,.row,.cardtop{justify-content:space-between}
-header{padding:21px 0;border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:12px;font-weight:750;letter-spacing:-.02em;color:var(--ink)}
-.brand svg{background:#4f46e5;border-radius:13px;padding:8px}
-a{color:var(--blue);text-decoration:none;font-weight:600}
-a:hover{text-decoration:underline;text-underline-offset:4px}
-:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-button,input,select{background:var(--paper);color:inherit;border:1px solid var(--line);font:inherit;border-radius:10px;padding:10px 14px;min-height:46px;max-width:100%}
-button,select,summary,input[type=checkbox]{cursor:pointer}
-nav{gap:4px}
-nav a,.action,.back,.term{display:inline-flex;align-items:center;min-height:44px;font-size:.92rem;border-radius:10px;padding:8px 14px}
-nav a{color:var(--sub)}
-nav a[aria-current],.action,.term:hover{color:var(--blue);background:var(--soft)}
-.back{padding-left:0}
-h1,h2,h3,p{margin:0}
-h1{font-size:clamp(1.8rem,4vw,2.7rem);letter-spacing:-.045em;line-height:1.14;margin:5px 0 10px}
-h2{font-size:1.22rem;letter-spacing:-.02em;line-height:1.35}
-h3{font-size:1.02rem}
-p,small,footer{color:var(--sub)}
-small{font-size:.86rem}
-section{margin-top:28px}
-.intro{margin:34px 0 26px}
-.kicker{font-weight:750;letter-spacing:.09em;font-size:.78rem;color:var(--blue);text-transform:uppercase}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:14px}
-.card,.box,.item,.unit{background:var(--paper);border:1px solid var(--line);border-radius:17px}
-.card{display:flex;flex-direction:column;padding:20px;gap:16px;color:var(--ink);font-weight:400;box-shadow:0 3px 7px #26307b05}
-.card:hover,.item:hover{border-color:var(--blue);text-decoration:none;background:var(--hover)}
-.cardtop{justify-content:start;font-size:.81rem;color:var(--sub);font-weight:700;letter-spacing:.05em}
-.cardtop span{margin-left:auto;font-size:1.2rem;color:var(--blue)}
-.mark{display:grid;place-items:center;background:var(--soft);color:var(--blue);border-radius:12px;height:42px;width:46px;font:700 1.2rem ui-monospace,monospace;letter-spacing:-.06em}
-.card:nth-child(even) .mark,.extra .mark{background:color-mix(in srgb,var(--green) 11%,var(--paper));color:var(--green)}
-.card h2{margin-bottom:auto}
-progress{width:100%;height:7px;display:block;accent-color:var(--blue);border:none;border-radius:6px;background:var(--line);overflow:hidden;margin-top:9px}
-progress::-webkit-progress-bar{background:var(--line)}
-progress::-webkit-progress-value{background:var(--blue);border-radius:6px}
-.meter{min-width:170px}
-.box{padding:21px}
-.extra,.columns{display:grid;grid-template-columns:1fr 2fr;gap:16px;margin-top:14px}
-.columns{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);align-items:start}
-.extra .box,.side{display:grid;gap:10px;align-content:start}
-.side{gap:16px}
-.side h2,.side p,.box .actions{margin-bottom:10px}
-.term{width:100%;justify-content:space-between;padding-inline:6px}
-.actions{gap:8px}
-.action.primary{background:#4f46e5;color:white}
-.unit{margin-top:12px;padding:4px 16px}
-.unithead{display:flex;align-items:center;gap:8px}
-.tick{display:grid;place-items:center;width:40px;min-height:48px;flex-shrink:0;cursor:pointer}
-.tick input{accent-color:var(--green);width:21px;height:21px;min-height:0}
-.unithead button{border:none;text-align:left;flex:1;font-weight:650;padding:11px 0;line-height:1.4}
-.unithead button small{display:block;color:var(--blue);margin-bottom:3px}
-.unithead button:after{content:'+';float:right;color:var(--blue);margin-left:6px}
-.unithead [aria-expanded=true]:after{content:'−'}
-.unit:has(:checked) button small{color:var(--green)}
-.body{padding:12px 4px;border-top:1px solid var(--line)}
-.body p{color:var(--ink);margin-bottom:10px}
-details{background:var(--hover);border-radius:10px;margin:10px 0;padding:0 12px}
-summary{padding:11px 0;color:var(--blue);font-weight:650}
-details p{padding-bottom:12px}
-.filters{margin:18px 0}
-.filters input{flex:1 1 300px;min-width:0}
-.filters select{flex:1;min-width:110px}
-.item{display:flex;align-items:center;gap:14px;padding:13px 16px;margin:8px 0;border-radius:12px;color:var(--ink);overflow-wrap:anywhere}
-.item small{display:block;font-weight:400}
-.item b{color:var(--blue);font-size:.8rem;min-width:46px}
-#status{font-size:.92rem;margin-bottom:10px}
-footer{padding:24px 0 36px;margin-top:30px;border-top:1px solid var(--line);font-size:.88rem}
-@media(max-width:840px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.extra,.columns{grid-template-columns:1fr}.extra .card{gap:12px}.card{padding:16px}.box{padding:16px}}
-@media(max-width:560px){.grid{grid-template-columns:1fr;gap:10px}.card{gap:9px}.intro{margin:22px 0 16px}.meter{width:100%}header{padding:12px 0;gap:6px}.brand{font-size:.94rem;gap:7px}nav a,.action{padding:8px 10px}.unit{padding:4px 10px}h2{font-size:1.13rem}.filters{gap:8px}.filters select{padding:8px}.item{gap:8px;padding:12px}.filters input{flex-basis:100%}}
-@media print{nav,.back,footer,button:after,.tick{display:none}.columns{display:block}.body[hidden],details>p{display:block}.unit{break-inside:avoid}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Study all six BCT Semester 3 subjects at IOE WRC, Pokhara. Find course notes, syllabi, past papers, unit practice and lab tools.">
+  <title>Semester 3 · WRC Study Desk</title>
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="preload" href="assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/desk.css">
+  <script>
+    try {
+      document.documentElement.dataset.theme = localStorage.getItem('bct:theme') ||
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    } catch {}
+  </script>
 </head>
 <body>
-<header>
-<a href="#home" class="brand"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q6 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q18 3 12 6V20"/></svg>IOE WRC · BCT</a>
-<nav aria-label="Main"><a href="#home">Study desk</a><a href="#library">Library</a></nav>
-</header>
-<main><p class="intro">Open this page with JavaScript enabled and catalog.js beside it, or browse the subject guides on GitHub.</p></main>
-<footer>Personal study collection · Check the official syllabus for full coverage. <span id="storage">Progress is saved in this browser.</span></footer>
-<script src="catalog.js"></script>
-<script src="desk.js"></script>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="bar">
+    <div class="wrap">
+      <a class="brand" href="#home"><img width="39" height="38" src="assets/mark.svg" alt="">WRC Study Desk</a>
+      <nav aria-label="Main">
+        <a href="#home"><span data-icon="home"></span>Home</a>
+        <a href="#library"><span data-icon="library"></span>Library</a>
+        <a href="#papers"><span data-icon="paper"></span>Past papers</a>
+        <a href="#practice"><span data-icon="cards"></span>Practice</a>
+      </nav>
+      <div class="utilities">
+        <a class="icon-btn" href="#saved" aria-label="Saved resources" title="Saved resources"><span data-icon="bookmark"></span></a>
+        <button class="icon-btn" id="theme" aria-label="Switch theme"></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap" id="content" tabindex="-1">
+    <h1>Semester 3</h1>
+    <p>Enable JavaScript to use the study desk or <a href="https://github.com/YourZara/3rd_sem#readme">open the six subject guides</a>.</p>
+  </main>
+  <footer class="wrap">
+    <div><strong>IOE WRC · Pokhara</strong> &nbsp; / &nbsp; Student study collection</div>
+    <div class="links">
+      <a href="https://ioe.tu.edu.np/pages/computer-engineering-curriculum-structure-2635">IOE curriculum</a>
+      <a href="https://github.com/YourZara/3rd_sem">GitHub</a>
+    </div>
+    <small id="storage" role="status">Progress and bookmarks stay in this browser.</small>
+  </footer>
+  <script src="catalog.js"></script>
+  <script src="assets/icons.js"></script>
+  <script src="desk.js"></script>
 </body>
 </html>

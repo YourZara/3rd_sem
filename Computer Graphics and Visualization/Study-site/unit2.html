@@ -168,6 +168,15 @@ footer{border-top:1px solid var(--border); padding:26px 0 50px; color:var(--mute
   details.ans:not([open]) > .body{display:block}
   h2{break-after:avoid}
 }
+@media(max-width:720px){
+  .topbar .bar,.topbar .wrap{gap:8px;padding:0 12px}
+  .topbar .brand>span:last-child{display:none}
+  .topbar .nav{flex:1;justify-content:space-between;gap:2px}
+  .topbar .nav a{white-space:nowrap;font-size:.85rem;padding:9px 7px}
+  .topbar .nav a[href^="unit"]:not([href*="#"]){display:block}
+  .topbar .iconbtn{flex:none}
+  .hero{padding:28px 0}
+}
 </style>
 </head>
 <body>
@@ -176,7 +185,7 @@ footer{border-top:1px solid var(--border); padding:26px 0 50px; color:var(--mute
 
 <header class="topbar">
   <div class="bar">
-    <a class="brand" href="index.html">
+    <a class="brand" href="../../index.html#ENCT201" aria-label="Back to WRC graphics guide">
       <span class="logo" aria-hidden="true">CG</span>
       <span>CGV Companion<small>ENCT 201 · Unit 2</small></span>
     </a>
@@ -1280,7 +1289,7 @@ while ET or AEL not empty:
     <!-- ================= PYQ NEW ================= -->
     <section id="pyq">
       <h2>Past questions — new syllabus (ENCT 201)</h2>
-      <p>Both new-syllabus papers put the raster algorithms in <strong>Question 2</strong>, worth 12–14 marks. The wording below is transcribed from the scans.</p>
+      <p>The 2081 Chaitra and 2082 Kartik papers put the raster algorithms in <strong>Question 2</strong>, worth 12–14 marks. The wording below is transcribed from the scans.</p>
 
       <div class="answer-ui">
         <button class="btn" type="button" id="expandAll" data-state="closed">Expand all answers</button>
@@ -1634,12 +1643,12 @@ while ET or AEL not empty:
       <div class="card">
         <h3>Documents used</h3>
         <ul>
-          <li><strong>Syllabus</strong> — <em>ENCT 201 Computer Graphics and Visualization</em>, TU/IOE, 2024: <a href="https://portal.tu.edu.np/downloads/2025_10_09_19_14_38.pdf" target="_blank" rel="noopener">portal.tu.edu.np</a>; the copy in this folder matches it.</li>
+          <li><strong>Syllabus</strong> — <em>ENCT 201 Computer Graphics and Visualization</em>, TU/IOE, 2024: <a href="https://portal.tu.edu.np/downloads/2025_10_09_19_14_38.pdf" target="_blank" rel="noopener">portal.tu.edu.np</a> · <a href="../ENCT%20201%20-%20Computer%20Graphics%20and%20Visualization.pdf">Offline PDF</a>.</li>
           <li><strong>New-syllabus papers</strong> — 2081 Chaitra (Regular) and 2082 Kartik (Back): <a href="https://drive.google.com/file/d/1fS4HnfjkCiY1p-3zQFxZwnXcQsPKkw0R/view" target="_blank" rel="noopener">Drive</a> · <a href="https://res.cloudinary.com/dbfo8ibyu/raw/upload/ioe-papers/3rd-sem/3rd-sem_Computer%20Graphics%20and%20Visualization.pdf" target="_blank" rel="noopener">Cloudinary</a>.</li>
           <li><strong>Old-syllabus papers</strong> — 2078–2083 <em>Computer Graphics</em> (26-page NCE collection): <a href="https://drive.google.com/file/d/1beeHL3xnGEGdrMxvWRM1KH5xzoMHvF6L/view" target="_blank" rel="noopener">Drive</a>.</li>
           <li><strong>Question index</strong> — <a href="https://subeshyadav.com.np/ioe/subjects/computer-graphics" target="_blank" rel="noopener">subeshyadav.com.np/ioe</a> (213 chapter-tagged questions).</li>
-          <li><strong>Textbook</strong> — <em>Insight on Computer Graphics</em> (scanned copy in this folder), chapters 1–9; the midpoint algorithms and the 8 × 6 ellipse example follow the standard Hearn–Baker presentation.</li>
-          <li><strong>Slides</strong> — <em>FINAL_UNIT@1.pptx</em> and <em>FINAL_UNIT@1.1.pptx</em> in this folder.</li>
+          <li><strong>Textbook</strong> — <a href="../Books/Insight%20on%20Computer%20Graphics.pdf">Insight on Computer Graphics</a>, chapters 1–9; the midpoint algorithms and the 8 × 6 ellipse example follow the standard Hearn–Baker presentation.</li>
+          <li><strong>Slides</strong> — <a href="../Slides/1%20Introduction%20and%20applications.pptx">Introduction</a>, <a href="../Slides/1.1%20Graphics%20programming%20and%20GLFW.pptx">GLFW</a> and <a href="../Slides/2%20Raster%20algorithms.pptx">Raster algorithms</a>.</li>
         </ul>
       </div>
       <div class="card">
@@ -1648,7 +1657,7 @@ while ET or AEL not empty:
           <li>Every trace on this page was computed and cross-checked, not copied from memory. Where an algorithm has a tie rule (exact ½ positions), the rule used is stated.</li>
           <li>The 2080 Bhadra circle radius is not fully legible in the scan and is marked as such.</li>
           <li>Model answers are written for study; they are not an official marking scheme.</li>
-          <li>Only two new-syllabus papers are public, so “what the new pattern wants” rests on those two. The old papers are the larger sample.</li>
+          <li>These examples use two papers. For more practice, open the <a href="../Papers/ENCT%20201%20-%20Exam%20scans.pdf">four exam scans</a>.</li>
         </ul>
       </div>
     </section>
@@ -1658,13 +1667,15 @@ while ET or AEL not empty:
 <script>
 (function(){
   var root=document.documentElement;
-  var saved=localStorage.getItem('cgv-theme');
+  function readSetting(key){try{return localStorage.getItem(key)}catch{return null}}
+  function writeSetting(key,value){try{localStorage.setItem(key,value)}catch{}}
+  var saved=readSetting('cgv-theme');
   if(saved){root.setAttribute('data-theme',saved);}
   else if(window.matchMedia('(prefers-color-scheme: dark)').matches){root.setAttribute('data-theme','dark');}
   document.getElementById('themeBtn').addEventListener('click',function(){
     var next=root.getAttribute('data-theme')==='dark'?'light':'dark';
     root.setAttribute('data-theme',next);
-    localStorage.setItem('cgv-theme',next);
+    writeSetting('cgv-theme',next);
   });
 
   var bar=document.getElementById('progress');
@@ -1716,9 +1727,9 @@ while ET or AEL not empty:
   }
   boxes.forEach(function(b,i){
     var key='cgv-u2-rev-'+i;
-    if(localStorage.getItem(key)==='1'){ b.checked=true; b.closest('li').classList.add('done'); }
+    if(readSetting(key)==='1'){ b.checked=true; b.closest('li').classList.add('done'); }
     b.addEventListener('change',function(){
-      localStorage.setItem(key,b.checked?'1':'0');
+      writeSetting(key,b.checked?'1':'0');
       b.closest('li').classList.toggle('done',b.checked);
       updateCount();
     });

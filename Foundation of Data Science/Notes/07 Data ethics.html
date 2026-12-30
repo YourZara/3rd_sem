@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Who gets counted in a campus survey? · ENCT 202</title>
+  <link rel="stylesheet" href="../../assets/desk.css">
+</head>
+<body>
+<main class="reading wrap">
+  <a class="back" href="../../index.html#ENCT202/7">← Foundation of Data Science</a>
+  <p class="eyebrow">ENCT 202 · Unit 7</p>
+  <h1>Who gets counted in a campus survey?</h1>
+<p>A team wants to forecast demand for evening library seats. It proposes collecting names, roll numbers, programme, arrival time and departure time from a sign-in app.</p>
+  <h2>Define the question before collecting data</h2>
+  <p>For seat demand, counts by time interval may be enough. A count of occupied seats misses students who left because the room was full. Record turnaways separately. A survey sent only to frequent visitors will also miss these students.</p>
+  <h2>Follow the data</h2>
+  <ol>
+    <li>Explain the purpose, the audience for the results and how long raw observations will be kept. Check campus policy and applicable privacy rules before collection.</li>
+    <li>Collect the minimum needed. Avoid publishing rare combinations of programme, date and time that can single out a person.</li>
+    <li>Limit access to raw records. Publish aggregate counts, explain uncertainty and give students a way to report errors.</li>
+    <li>Revisit the purpose before reusing the data. A seat forecast does not establish attendance or academic effort.</li>
+  </ol>
+  <h2>Compare errors across groups</h2>
+  <p>A model misses 6 of 20 genuinely busy evenings during exams and 4 of 80 outside exams. Overall it misses 10 of 100 busy evenings. This hides a 30% miss rate during exams compared with 5% outside them.</p>
+  <details><summary>Would removing the exam flag solve this?</summary><p>No. Dates can still encode the exam period. Look at coverage, threshold choice and the cost of underestimating demand. Test any change on a later period and report both group rates.</p></details>
+  <p>For revision, compare this example with the five Cs in your lecture notes. For a discussion of new methods, consider how synthetic survey responses might preserve existing sampling bias.</p>
+  <a class="back" href="../../index.html#practice/ENCT202">Practise this subject →</a>
+</main>
+</body>
+</html>

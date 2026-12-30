@@ -177,6 +177,15 @@ footer{border-top:1px solid var(--border); padding:26px 0 50px; color:var(--mute
   details.ans:not([open]) > .body{display:block}
   h2{break-after:avoid}
 }
+@media(max-width:720px){
+  .topbar .bar,.topbar .wrap{gap:8px;padding:0 12px}
+  .topbar .brand>span:last-child{display:none}
+  .topbar .nav{flex:1;justify-content:space-between;gap:2px}
+  .topbar .nav a{white-space:nowrap;font-size:.85rem;padding:9px 7px}
+  .topbar .nav a[href^="unit"]:not([href*="#"]){display:block}
+  .topbar .iconbtn{flex:none}
+  .hero{padding:28px 0}
+}
 </style>
 </head>
 <body>
@@ -185,7 +194,7 @@ footer{border-top:1px solid var(--border); padding:26px 0 50px; color:var(--mute
 
 <header class="topbar">
   <div class="bar">
-    <a class="brand" href="index.html">
+    <a class="brand" href="../../index.html#ENCT201" aria-label="Back to WRC graphics guide">
       <span class="logo" aria-hidden="true">CG</span>
       <span>CGV Companion<small>ENCT 201 · Unit 1</small></span>
     </a>
@@ -1240,7 +1249,7 @@ int main(int argc, char** argv) {
     <!-- ================= PYQ NEW ================= -->
     <section id="pyq">
       <h2>Past questions — new syllabus (ENCT 201)</h2>
-      <p>These are transcribed from the two new-syllabus papers that exist in the public archive: <strong>2081 Chaitra (Regular)</strong> and <strong>2082 Kartik (Back)</strong>. Both are 60 marks, 3 hours, attempt all.</p>
+      <p>These are transcribed from two new-syllabus papers: <strong>2081 Chaitra (Regular)</strong> and <strong>2082 Kartik (Back)</strong>. Both are 60 marks, 3 hours, attempt all.</p>
 
       <div class="answer-ui">
         <button class="btn" type="button" id="expandAll" data-state="closed">Expand all answers</button>
@@ -1688,12 +1697,12 @@ glEnd();</div>
       <div class="card">
         <h3>Documents used</h3>
         <ul>
-          <li><strong>Syllabus</strong> — <em>CT 201 Computer Graphics and Visualization</em>, TU/IOE, 2024: <a href="https://portal.tu.edu.np/downloads/2025_10_09_19_14_38.pdf" target="_blank" rel="noopener">portal.tu.edu.np</a>; the copy in this folder matches it.</li>
+          <li><strong>Syllabus</strong> — <em>ENCT 201 Computer Graphics and Visualization</em>, TU/IOE, 2024: <a href="https://portal.tu.edu.np/downloads/2025_10_09_19_14_38.pdf" target="_blank" rel="noopener">portal.tu.edu.np</a> · <a href="../ENCT%20201%20-%20Computer%20Graphics%20and%20Visualization.pdf">Offline PDF</a>.</li>
           <li><strong>New-syllabus papers</strong> — 2081 Chaitra (Regular) and 2082 Kartik (Back), NCE archive collection (2 pages): <a href="https://drive.google.com/file/d/1fS4HnfjkCiY1p-3zQFxZwnXcQsPKkw0R/view" target="_blank" rel="noopener">Drive</a> · mirror <a href="https://res.cloudinary.com/dbfo8ibyu/raw/upload/ioe-papers/3rd-sem/3rd-sem_Computer%20Graphics%20and%20Visualization.pdf" target="_blank" rel="noopener">Cloudinary</a>.</li>
           <li><strong>Old-syllabus papers</strong> — 2079–2083 <em>Computer Graphics</em>, NCE combined collection (26 pages): <a href="https://drive.google.com/file/d/1beeHL3xnGEGdrMxvWRM1KH5xzoMHvF6L/view" target="_blank" rel="noopener">Drive</a>.</li>
           <li><strong>Question index and frequency counts</strong> — <a href="https://subeshyadav.com.np/ioe/subjects/computer-graphics" target="_blank" rel="noopener">subeshyadav.com.np/ioe</a> (213 chapter-tagged questions) and <a href="https://ioe.santoshb.com.np/courses/computer-graphics-and-visualization/old-questions" target="_blank" rel="noopener">IOE Student Hub</a>.</li>
-          <li><strong>Textbook</strong> — <em>Insight on Computer Graphics</em> (scanned copy in this folder), chapters 1–9.</li>
-          <li><strong>Slides</strong> — <em>FINAL_UNIT@1.pptx</em> and <em>FINAL_UNIT@1.1.pptx</em> in this folder.</li>
+          <li><strong>Textbook</strong> — <a href="../Books/Insight%20on%20Computer%20Graphics.pdf">Insight on Computer Graphics</a>, chapters 1–9.</li>
+          <li><strong>Slides</strong> — <a href="../Slides/1%20Introduction%20and%20applications.pptx">Introduction</a>, <a href="../Slides/1.1%20Graphics%20programming%20and%20GLFW.pptx">GLFW</a> and <a href="../Slides/2%20Raster%20algorithms.pptx">Raster algorithms</a>.</li>
         </ul>
       </div>
       <div class="card">
@@ -1701,8 +1710,8 @@ glEnd();</div>
         <ul>
           <li>Question text was transcribed from scans. Where OCR was unclear, the item is tagged “scan partially illegible” rather than silently reconstructed.</li>
           <li>Model answers are written for study; they are not endorsed by IOE or the examiners.</li>
-          <li>Only two new-syllabus papers are publicly available, so any claim about the new pattern is based on those two — check with your own batch's papers.</li>
-          <li>If your syllabus copy differs from the PDF above, the PDF wins; tell me and I'll correct the page.</li>
+          <li>These examples use two papers. For more practice, open the <a href="../Papers/ENCT%20201%20-%20Exam%20scans.pdf">four exam scans</a>.</li>
+          <li>Check the official TU syllabus for current coverage.</li>
         </ul>
       </div>
     </section>
@@ -1712,13 +1721,15 @@ glEnd();</div>
 <script>
 (function(){
   var root=document.documentElement;
-  var saved=localStorage.getItem('cgv-theme');
+  function readSetting(key){try{return localStorage.getItem(key)}catch{return null}}
+  function writeSetting(key,value){try{localStorage.setItem(key,value)}catch{}}
+  var saved=readSetting('cgv-theme');
   if(saved){root.setAttribute('data-theme',saved);}
   else if(window.matchMedia('(prefers-color-scheme: dark)').matches){root.setAttribute('data-theme','dark');}
   document.getElementById('themeBtn').addEventListener('click',function(){
     var next=root.getAttribute('data-theme')==='dark'?'light':'dark';
     root.setAttribute('data-theme',next);
-    localStorage.setItem('cgv-theme',next);
+    writeSetting('cgv-theme',next);
   });
 
   // reading progress
@@ -1777,9 +1788,9 @@ glEnd();</div>
   }
   boxes.forEach(function(b,i){
     var key='cgv-rev-'+i;
-    if(localStorage.getItem(key)==='1'){ b.checked=true; b.closest('li').classList.add('done'); }
+    if(readSetting(key)==='1'){ b.checked=true; b.closest('li').classList.add('done'); }
     b.addEventListener('change',function(){
-      localStorage.setItem(key,b.checked?'1':'0');
+      writeSetting(key,b.checked?'1':'0');
       b.closest('li').classList.toggle('done',b.checked);
       updateCount();
     });

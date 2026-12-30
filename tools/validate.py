@@ -3,16 +3,36 @@ import hashlib
 import re
 import subprocess
 import zipfile
+from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import unquote
+from urllib.parse import unquote, urlsplit
 
 import fitz
 
 from build import ROOT, COURSES, build_course, inventory
 
 
+class CheckLinks(HTMLParser):
+    def __init__(self, page):
+        super().__init__()
+        self.page = page
+
+    def handle_starttag(self, tag, attrs):
+        for attr, value in attrs:
+            if attr not in {"src", "href"} or not value or value.startswith(("data:", "#")):
+                continue
+            link = urlsplit(value)
+            if not link.scheme and not link.netloc:
+                target = (self.page.parent / unquote(link.path)).resolve()
+                assert ROOT in target.parents and target.is_file(), (self.page, value)
+
+
 def validate():
     files = inventory()
+    for page in [ROOT / "index.html", *(ROOT / name for name in files if name.endswith(".html"))]:
+        checker = CheckLinks(page)
+        checker.feed(page.read_text(encoding="utf-8"))
+        checker.close()
     total = 0
     for path in files:
         p = ROOT / path
@@ -42,11 +62,11 @@ def validate():
             if fragment:
                 with fitz.open(ROOT / path) as pdf:
                     assert 1 <= int(fragment.split("=")[1]) <= len(pdf)
-    for path in [ROOT / "README.md", *ROOT.glob("*/README.md")]:
+    for path in [ROOT / "README.md", ROOT / "SOURCES.md", *ROOT.glob("*/README.md")]:
         for url in re.findall(r'\]\(([^)]+)\)', path.read_text(encoding="utf-8")):
-            if not url.startswith("https://"):
+            if not url.startswith(("https://", "http://")):
                 assert (path.parent / unquote(url.split("#")[0])).exists(), (path, url)
-    print(f"Validated {total} PDF pages, slide archives, exam indexes and guide links")
+    print(f"Validated {total} PDF pages, slide archives, exam indexes, guide and HTML links")
 
 
 if __name__ == "__main__":
