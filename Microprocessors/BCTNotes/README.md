@@ -1,7 +1,7 @@
 # BCTNotes — Microprocessors (EX 201)
 
 Scraped from <https://www.bctnotes.com/notes/third?subject=EX+201> on 2026-12-28 using the signed-in BCTNotes session.
-**51 files · 67.13 MB** across 5 study materials.
+The [original archive](https://github.com/YourZara/3rd_sem/tree/15572ba78522cb1857deda2c8470dd7fee8526f6/Microprocessors/BCTNotes) also contains the older exam programs and Kip Irvine slides.
 
 ## Study materials
 
@@ -34,80 +34,39 @@ Uploaded by AAkrit Subedi · Tags: Lecture Slides
 | `Lecture slide on Microprocessor by DS Baral/Microprocessor_Chapter-6_Advanced_Topics.pdf` | 381 KB |
 
 ### 3. Program Solution
-Programming solutions including old questions, tutotials and 8086
+Programming solutions for the tutorial and 8086
 Uploaded by AAkrit Subedi · Tags: Programming Solutions
 
 | File | Size |
 |---|---:|
-| `Program Solution/2069_poush.txt` | 1 KB |
-| `Program Solution/2070_bhadra.txt` | 1 KB |
-| `Program Solution/2070_magh.txt` | 1 KB |
-| `Program Solution/2071_bhadra.txt` | 1 KB |
-| `Program Solution/2071_magh.txt` | 1 KB |
-| `Program Solution/2072_ashwin.txt` | 2 KB |
-| `Program Solution/2072_magh.txt` | 1 KB |
-| `Program Solution/2073_bhadra.txt` | 1 KB |
-| `Program Solution/2074_bhadra.txt` | 0 KB |
-| `Program Solution/2075_baishak.txt` | 1 KB |
-| `Program Solution/2076_baishak.txt` | 1 KB |
-| `Program Solution/2076_bhadra.txt` | 1 KB |
-| `Program Solution/2077_chaitra.txt` | 2 KB |
-| `Program Solution/2078_baishak.txt` | 1 KB |
-| `Program Solution/2078_chaitra.txt` | 1 KB |
-| `Program Solution/2078_poush.txt` | 1 KB |
-| `Program Solution/2079_ashwin.txt` | 1 KB |
 | `Program Solution/8086_program.pdf` | 1.21 MB |
 | `Program Solution/Tutorial_1.pdf` | 190 KB |
 
-### 4. Lecture slides on Microprocessor by Kip Irvine
-Complete lecture slide on Microprocessor by Kip Irvine
-Uploaded by AAkrit Subedi · Tags: Lecture Slides
-
-| File | Size |
-|---|---:|
-| `Lecture slides on Microprocessor by Kip Irvine/chapt_01.pdf` | 1.05 MB |
-| `Lecture slides on Microprocessor by Kip Irvine/chapt_02.pdf` | 1.45 MB |
-| `Lecture slides on Microprocessor by Kip Irvine/chapt_03.pdf` | 2.61 MB |
-| `Lecture slides on Microprocessor by Kip Irvine/chapt_04.pdf` | 1.19 MB |
-| `Lecture slides on Microprocessor by Kip Irvine/chapt_05.pdf` | 872 KB |
-| `Lecture slides on Microprocessor by Kip Irvine/chapt_06.pdf` | 1.23 MB |
-| `Lecture slides on Microprocessor by Kip Irvine/chapt_07.pdf` | 1.19 MB |
-| `Lecture slides on Microprocessor by Kip Irvine/chapt_08.pdf` | 1.27 MB |
-| `Lecture slides on Microprocessor by Kip Irvine/chapt_09.pdf` | 1.15 MB |
-| `Lecture slides on Microprocessor by Kip Irvine/chapt_10.pdf` | 1.25 MB |
-| `Lecture slides on Microprocessor by Kip Irvine/chapt_11.pdf` | 1.51 MB |
-| `Lecture slides on Microprocessor by Kip Irvine/chapt_12.pdf` | 1.11 MB |
-| `Lecture slides on Microprocessor by Kip Irvine/chapt_13.pdf` | 365 KB |
-| `Lecture slides on Microprocessor by Kip Irvine/chapt_14.pdf` | 1.26 MB |
-| `Lecture slides on Microprocessor by Kip Irvine/chapt_15.pdf` | 930 KB |
-| `Lecture slides on Microprocessor by Kip Irvine/chapt_16.pdf` | 905 KB |
-| `Lecture slides on Microprocessor by Kip Irvine/chapt_17.pdf` | 966 KB |
-
-### 5. [Playlist] Lecture video on Microprocessor
+### 4. [Playlist] Lecture video on Microprocessor
 Lecture videos on Microprocessor by GeniqueEducationTeam
 Uploaded by AAkrit Subedi · Tags: Youtube Videos
 
 - YouTube playlist: <https://www.youtube.com/watch?v=xGOJOVXqBr0&list=PL1XaeVNXKsvylDOYoZzxiWPd5CNvc3RYQ>
 
-### 6. [Playlist] 8086 Lecture Videos
+### 5. [Playlist] 8086 Lecture Videos
 Lecture videos on 8086 by Bharat Acharya
 Uploaded by AAkrit Subedi · Tags: Youtube Videos
 
 - YouTube playlist: <https://www.youtube.com/watch?v=Xl2nWDcy0To&list=PLfzBO7vcQZ1Kyq7RNPJM5NUP-PWwRVZOX>
 
-### 7. [Playlist] Lecture videos on 8085
+### 6. [Playlist] Lecture videos on 8085
 Lecture videos on 8085 by Bharat Acharya
 Uploaded by AAkrit Subedi · Tags: Youtube Videos
 
 - YouTube playlist: <https://www.youtube.com/watch?v=0M74z5jEAyA&list=PLfzBO7vcQZ1IMDUDXph5wB9csF-yYD4GC>
 
-### 8. [Playlist] Lecture video by Bharat Acharya
-Lecture vidoe on Microprocessor by Bharat Acharya
+### 7. [Playlist] Lecture video by Bharat Acharya
+Lecture video on Microprocessor by Bharat Acharya
 Uploaded by AAkrit Subedi · Tags: Youtube Video
 
 - YouTube playlist: <https://www.youtube.com/watch?v=0M74z5jEAyA>
 
-### 9. Insights on Microprocessor
+### 8. Insights on Microprocessor
 Insights to Microprocessor
 Uploaded by AAkrit Subedi · Tags: Textbook, Coursebook
 

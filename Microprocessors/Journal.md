@@ -1,7 +1,7 @@
 # Journal
 
 Project: DYNA-85 (Intel 8085) trainer simulator
-Board reference: `WhatsApp Image 2026-12-16 at 1.00.43 PM.jpeg`
+Board reference: `DYNA-85 trainer reference.jpeg`
 
 ## 2026-12-16 — DYNA-85 trainer simulator
 
