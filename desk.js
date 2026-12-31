@@ -213,7 +213,9 @@ function course(c, unit) {
       <aside><section class="box"><h2>Past papers</h2>${termLinks(c)}
         ${link(c.transcript,'Selected transcripts','text-link')}</section>
         ${labsForCourse ? '<section class="box"><h2>Lab tools</h2>'+labsForCourse+'</section>' : ''}
-        <section class="box"><h2>Study plan</h2><p>${esc(c.plan)}</p><h3>Try this</h3><p>${esc(c.practice)}</p>
+        <section class="box"><h2>Study plan</h2>
+        ${c.code === 'ENCT 201' ? `<p><a class="text-link" href="https://temp.myzara.us.ci/files/CGV-Study-Atlas.html#study-plan" target="_blank" rel="noopener">CGV Study Atlas · all 8 units ${icon('go',15)}</a><br><small>Start with the study plan, or save the HTML for offline use.</small></p>` : ''}
+        <p>${esc(c.plan)}</p><h3>Try this</h3><p>${esc(c.practice)}</p>
         <a class="text-link" href="${c.source}" target="_blank" rel="noopener">TU syllabus ${icon('go',15)}</a></section></aside>
     </div>`;
   main.querySelectorAll('.unit').forEach((row,i) => {

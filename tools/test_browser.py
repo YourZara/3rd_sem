@@ -61,6 +61,13 @@ def check(page, width):
         expect(select(".unit").first).to_be_visible()
         layout()
         links()
+        atlas = select('aside .box a[href="https://temp.myzara.us.ci/files/CGV-Study-Atlas.html#study-plan"]')
+        expect(atlas).to_have_count(1 if code == "ENCT201" else 0)
+        if code == "ENCT201":
+            expect(atlas).to_be_visible()
+            expect(atlas).to_have_text("CGV Study Atlas · all 8 units")
+            expect(atlas).to_have_attribute("target", "_blank")
+            expect(atlas).to_have_attribute("rel", "noopener")
         total_units += select(".unit").count()
         total_papers += select(".term").count()
         select(".unit button").first.press("Enter")
