@@ -436,7 +436,7 @@ footer{border-top:1px solid var(--border); padding:26px 0 50px; color:var(--mute
             <tr><td>Rounding</td><td>Rounds every point, error accumulates</td><td>Integer decision parameter, no accumulated error</td></tr>
             <tr><td>Speed</td><td>Slower (division + float)</td><td>Faster, hardware-friendly</td></tr>
             <tr><td>Accuracy</td><td>Good, but drifts on long lines</td><td>Optimal — chooses the closest pixel</td></tr>
-            <tr><td>Symmetry</td><td>Result may differ if endpoints are swapped</td><td>Symmetric treatment of endpoints</td></tr>
+            <tr><td>Symmetry</td><td>Result may differ if endpoints are swapped</td><td>Fixed endpoint ordering in this version gives the same pixel set; a direction-preserving version can choose differently at exact ties</td></tr>
             <tr><td>Implementation</td><td>Simpler concept</td><td>Needs an initial decision value</td></tr>
             <tr><td>Use today</td><td>Teaching/derivation</td><td>Real rasterisers, GPU line drawing</td></tr>
           </tbody>
@@ -623,7 +623,7 @@ while ET or AEL not empty:
     move every ET bucket at y into AEL
     remove AEL edges with ymax = y
     sort AEL by current x
-    for each consecutive pair (x_left, x_right) in AEL:
+    for each disjoint pair (x_left, x_right) in sorted AEL:
         fill pixels from round(x_left) to round(x_right) on row y
     y ← y + 1
     for every edge still in AEL:
@@ -631,7 +631,7 @@ while ET or AEL not empty:
 
       <div class="note">
         <span class="lbl">Why half-open edges matter</span>
-        <p>Use the half-open interval <code>[y<sub>min</sub>, y<sub>max</sub>)</code> for every edge. Then a vertex shared by two edges is counted exactly once by each edge that is active, and the parity stays even. Without this rule a local minimum or maximum vertex is counted twice or zero times and the fill leaks or leaves holes.</p>
+        <p>Use the half-open interval <code>[y<sub>min</sub>, y<sub>max</sub>)</code> for every edge. At a vertex, two non-horizontal incident edges on opposite sides of the scan line contribute one crossing; a local minimum contributes two coincident crossings; a local maximum contributes none. Exclude horizontal edges, keep coincident crossings, then pair sorted crossings first with second, third with fourth, and so on. This preserves even parity for the simple polygon.</p>
       </div>
 
       <figure class="fig">
@@ -673,7 +673,7 @@ while ET or AEL not empty:
           <thead><tr><th>Edge</th><th>y<sub>min</sub> → y<sub>max</sub></th><th>x at y<sub>min</sub></th><th>Δx/Δy</th></tr></thead>
           <tbody>
             <tr><td>B–C</td><td>2 → 8</td><td>8</td><td>0</td></tr>
-            <tr><td>C–D</td><td>5 → 8</td><td>8</td><td>−1</td></tr>
+            <tr><td>C–D</td><td>5 → 8</td><td>5</td><td>+1</td></tr>
             <tr><td>D–E</td><td>5 → 8</td><td>5</td><td>−1</td></tr>
             <tr><td>E–A</td><td>2 → 8</td><td>2</td><td>0</td></tr>
           </tbody>
@@ -735,7 +735,7 @@ while ET or AEL not empty:
 
       <div class="note warn">
         <span class="lbl">The diagonal leak</span>
-        <p>With 4-connectivity, a boundary drawn only on diagonals does not stop the fill — the fill escapes through the corner gaps. With 8-connectivity the fill escapes through a one-pixel gap in a straight boundary. The connectivity of the fill must be the <em>complement</em> of the connectivity of the boundary: 8-connected boundary ↔ 4-connected fill.</p>
+        <p>A continuous one-pixel diagonal wall can block a 4-neighbor fill, but an 8-neighbor fill can cross between its corner-touching pixels. A straight solid wall spanning the region blocks both; if a wall pixel is missing, either can escape through the opening. In digital topology, complementary connectivity avoids the diagonal ambiguity: an 8-connected boundary is paired with a 4-connected fill. Always test that the boundary actually closes the region.</p>
       </div>
     </section>
 
@@ -1158,7 +1158,7 @@ while ET or AEL not empty:
         </div>
         <p>Translate by the centre (10,15) and apply the eight-way symmetry. The upper part of the first quadrant is (10,22), (11,22), (12,22), (13,21), (14,21), (15,20); swapping x and y for the same table gives the right-hand part (17,15), (17,16), (17,17), (16,18), (16,19). The other three quadrants are the reflections.</p>
         <p>Written compactly: for each (x,y) in the table, plot the eight points (10±x, 15±y) and (10±y, 15±x). The full circle is 40 pixels.</p>
-        <p class="small muted">Check: (5,5) is 7.07 from the centre — one third of a pixel outside r = 7, which is exactly the rounding you expect.</p>
+        <p class="small muted">Check: (5,5) is √50 ≈ 7.071 from the centre — about 0.071 pixel outside r = 7.</p>
       </div>
 
       <div class="card">
@@ -1504,7 +1504,7 @@ while ET or AEL not empty:
         <div class="q-head"><span class="q-src">2078 Bhadra · Q2</span><span class="q-marks">8 marks</span></div>
         <p>Digitize the endpoint (20, 10) and (30, 18) using Bresenham's algorithm. How the demerits of DDA is addressed in Bresenham's algorithm.</p>
         <details class="ans"><summary>Model answer</summary>
-          <div class="body"><p>dx = 10, dy = 8, p₀ = 6; pixels (20,10) … (30,18). The demerits of DDA — floating point, division, accumulated rounding error, endpoint-order dependence — are removed because Bresenham keeps an integer decision parameter whose sign alone selects the next pixel, uses only additions, and gives the same result from either endpoint. Table in <a href="#numericals">N3</a>; comparison in <a href="#dda-vs-bres">DDA vs Bresenham</a>.</p></div>
+          <div class="body"><p>dx = 10, dy = 8, p₀ = 6; pixels (20,10) … (30,18). Bresenham avoids DDA's floating-point increments, division and accumulated rounding error by maintaining an integer decision parameter and selecting the next pixel by its sign. The pseudocode above also sorts endpoints after any transpose, so reversing the inputs gives the same pixel set in that fixed-order version. A direction-preserving variant can select a different equally near pixel when its decision parameter is exactly zero; integer arithmetic alone does not guarantee endpoint-order invariance. Table in <a href="#numericals">N3</a>; comparison in <a href="#dda-vs-bres">DDA vs Bresenham</a>.</p></div>
         </details>
       </div>
 
