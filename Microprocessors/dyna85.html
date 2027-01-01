@@ -614,9 +614,10 @@ function aluLogic(kind, v) {
   let f = cpu.f & ~(F_S | F_Z | F_AC | F_P | F_CY);
   if (res & 0x80) f |= F_S;
   if (res === 0) f |= F_Z;
-  /* The 8085 differs from the 8080 here: ANA sets AC from the OR of the
-     two operands' bit 3. ORA/XRA always clear AC. */
-  if (kind === 'AND' && ((a | v) & 0x08)) f |= F_AC;
+  /* On the 8085, ANA/ANI always set AC; the OR-of-bit-3 rule applies
+     to the 8080, not the 8085. ORA/ORI/XRA/XRI always clear AC.
+     Intel 8080/8085 Assembly Language Programming Manual, May 1981, p. 1-12. */
+  if (kind === 'AND') f |= F_AC;
   f |= PARITY[res];
   cpu.a = res; cpu.f = f;
 }
@@ -1623,9 +1624,37 @@ function runSelfTest() {
     one(0xFE, 0x05, 0x05);
     return eq(cpu.a, 0x05, 'A') || fl(F_Z, true, 'Z');
   });
-  chk('ANA sets AC from OR of bit 3', function () {
+  chk('ANI 08H AND 08H sets AC', function () {
     one(0xE6, 0x08, 0x08);
     return eq(cpu.a, 0x08, 'A') || fl(F_AC, true, 'AC');
+  });
+  chk('ANI 00H AND 00H sets AC,Z,P; clears S,CY', function () {
+    one(0xE6, 0x00, 0x00);
+    return eq(cpu.a, 0x00, 'A') || fl(F_AC, true, 'AC') || fl(F_Z, true, 'Z')
+      || fl(F_P, true, 'P') || fl(F_S, false, 'S') || fl(F_CY, false, 'CY');
+  });
+  chk('ANA B with A=B=00H sets AC,Z,P; clears S,CY', function () {
+    resetCPU(); cpu.a = 0; cpu.b = 0; cpu.f |= F_CY;
+    mem[0x2000] = 0xA0; cpu.pc = 0x2000; step();
+    return eq(cpu.a, 0x00, 'A') || fl(F_AC, true, 'AC') || fl(F_Z, true, 'Z')
+      || fl(F_P, true, 'P') || fl(F_S, false, 'S') || fl(F_CY, false, 'CY');
+  });
+  chk('ANI F7H with A=80H sets AC,S; clears Z,P,CY', function () {
+    one(0xE6, 0xF7, 0x80);
+    return eq(cpu.a, 0x80, 'A') || fl(F_AC, true, 'AC') || fl(F_S, true, 'S')
+      || fl(F_Z, false, 'Z') || fl(F_P, false, 'P') || fl(F_CY, false, 'CY');
+  });
+  chk('XRI 00H clears AC,CY; sets Z,P', function () {
+    resetCPU(); cpu.a = 0; cpu.f |= F_AC | F_CY;
+    mem[0x2000] = 0xEE; mem[0x2001] = 0; cpu.pc = 0x2000; step();
+    return eq(cpu.a, 0x00, 'A') || fl(F_AC, false, 'AC') || fl(F_CY, false, 'CY')
+      || fl(F_Z, true, 'Z') || fl(F_P, true, 'P');
+  });
+  chk('ORI 00H clears AC,CY; sets Z,P', function () {
+    resetCPU(); cpu.a = 0; cpu.f |= F_AC | F_CY;
+    mem[0x2000] = 0xF6; mem[0x2001] = 0; cpu.pc = 0x2000; step();
+    return eq(cpu.a, 0x00, 'A') || fl(F_AC, false, 'AC') || fl(F_CY, false, 'CY')
+      || fl(F_Z, true, 'Z') || fl(F_P, true, 'P');
   });
   chk('DAA 09+09 -> 18', function () {
     resetCPU(); cpu.a = 0x09;
