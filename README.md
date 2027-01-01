@@ -22,6 +22,8 @@ A student collection for Computer Engineering at IOE Pashchimanchal Campus, Pokh
 
 ## Offline use
 
+For exam revision without the full collection, open [Past papers](https://yourzara.github.io/3rd_sem/#papers) and choose a subject. Download its syllabus, original four-sitting scan packet and selected transcripts individually (18 PDFs across all six subjects, 27.33 MiB as of January 1, 2027). The page shows current catalogue sizes; transcripts are partial, so keep the original scans for timed practice. This is a PDF shortlist, not an offline copy of the Study Desk.
+
 [Download the ZIP](https://github.com/YourZara/3rd_sem/archive/refs/heads/main.zip), extract it and open `index.html` with the folders intact. Allow about 885 MiB after extraction. You can also run `python3 -m http.server --bind 127.0.0.1` here and open [localhost](http://127.0.0.1:8000/). On limited data, use the hosted library and check file sizes before opening large books.
 
 Bookmarks save links. They do not download files. Bookmarks, theme and progress stay in this browser and may differ across devices, the hosted site and local copies. Clearing site data removes them.
