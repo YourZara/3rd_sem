@@ -101,13 +101,38 @@ def check(page, width):
 
     nav("papers")
     expect(select(".term")).to_have_count(24)
+    downloads = select(".paper-grid a[download]")
+    expect(downloads).to_have_count(18)
+    expect(select("#status")).to_contain_text("18 PDF downloads")
+    expected = page.evaluate("courses.flatMap(c => [c.syllabus,c.scans,c.transcript])")
+    assert [unquote(x) for x in downloads.evaluate_all("els => els.map(el => el.getAttribute('href'))")] == expected
     links()
     layout()
     select("#session").select_option("2082 Chaitra")
     expect(select(".term")).to_have_count(6)
-    select("#subject").select_option("ENCT202")
-    expect(select(".term")).to_have_count(1)
-    assert select(".term").get_attribute("href").endswith("#page=3")
+    expect(downloads).to_have_count(18)
+    for code in SUBJECTS:
+        select("#subject").select_option(code)
+        expect(select(".term")).to_have_count(1)
+        expect(downloads).to_have_count(3)
+        expected, mock_page, total = page.evaluate("""code => {
+            const c = courses.find(c => c.code.replace(' ', '') === code);
+            const paths = [c.syllabus, c.scans, c.transcript];
+            return [paths, c.sessions['2082 Chaitra'],
+                    (paths.reduce((n,p) => n+c.files[p], 0)/1048576).toFixed(2)];
+        }""", code)
+        assert [unquote(x) for x in downloads.evaluate_all("els => els.map(el => el.getAttribute('href'))")] == expected
+        assert select(".term").get_attribute("href").endswith(f"#page={mock_page}")
+        expect(select("#status")).to_contain_text(f"3 PDF downloads · {total} MiB")
+        expect(select('a.btn[target="_blank"]')).to_have_count(1)
+        expect(select('a.text-link[target="_blank"]')).to_have_count(1)
+        links()
+        layout()
+    page.goto((ROOT / "index.html").as_uri() + "#papers/ENCT201")
+    expect(select("#subject")).to_have_value("ENCT201")
+    expect(downloads).to_have_count(3)
+    expect(select(".term")).to_have_count(4)
+    layout()
     nav("library")
     assert select(".item").count() == page.evaluate("files.length")
     assert page.evaluate("files.every(f => categories.includes(f.kind))")

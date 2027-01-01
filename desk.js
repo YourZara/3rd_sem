@@ -318,8 +318,16 @@ function library(c, params, savedOnly) {
 }
 function papers(c) {
   const terms = [...new Set(courses.flatMap(x => Object.keys(x.sessions)))];
+  const revisionFiles = x => [[x.syllabus,'Syllabus'],[x.scans,'Exam scans'],[x.transcript,'Selected transcripts']]
+    .map(([path,label]) => ({path,label,bytes:x.files[path]}));
+  const totalBytes = selected => selected.flatMap(revisionFiles).reduce((n,f) => n+f.bytes,0);
+  const download = f => `<a class="btn" download href="${href(f.path)}">${esc(f.label)} · ${size(f)}</a>`;
   main.innerHTML = intro('Past papers','Choose an exam session to open its scan. If your PDF viewer starts at the beginning, use the page number shown.') +
-    `<div class="filters">
+    `<section class="box"><h2>Download for offline revision</h2>
+      <p>Save just the syllabus, original scan packet and selected transcript for your subjects. All six subjects use ${(totalBytes(courses)/1048576).toFixed(2)} MiB of PDF files. These are individual downloads, not a ZIP or browser bookmarks. Transcripts are partial; use the scans for complete papers.</p>
+      <p>For a same-sitting mock, choose 2082 Chaitra (Regular) below and follow each paper’s printed instructions.</p>
+    </section>
+    <div class="filters">
       <select id="subject" aria-label="Subject"><option value="">All subjects</option>${subjects()}</select>
       <select id="session" aria-label="Session"><option value="">All sessions</option>${terms.map(t => '<option>'+esc(t)+'</option>').join('')}</select>
     </div><p id="status" role="status"></p><div class="paper-grid"></div>`;
@@ -332,12 +340,16 @@ function papers(c) {
        <span><small>${x.code}</small>${esc(x.name)}</span></a>
       ${termLinks(x,session.value)}
       <div class="actions">${link(x.scans,'Full PDF')}${link(x.transcript,'Transcripts','text-link')}</div>
+      <h3>Offline files · ${(totalBytes([x])/1048576).toFixed(2)} MiB</h3>
+      <div class="actions">${revisionFiles(x).map(download).join('')}</div>
     </section>`).join('');
-    $('#status').textContent = main.querySelectorAll('.term').length + ' papers · 60 marks each · 3 hours';
+    $('#status').textContent = main.querySelectorAll('.term').length + ' papers · ' +
+      selected.length*3 + ' PDF downloads · ' + (totalBytes(selected)/1048576).toFixed(2) + ' MiB';
   }
   session.onchange = subject.onchange = show;
   show();
 }
+
 function practice(c) {
   main.innerHTML = intro('Practice','Try each question before revealing the answer. Reviewed units count towards your semester progress.') +
     `<div class="practice">
