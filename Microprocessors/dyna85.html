@@ -740,10 +740,11 @@ function doRim() {
     | (cpu.im & 0x07);
 }
 function doSim() {
-  cpu.sod = (cpu.a >> 7) & 1;               /* D7 SOD */
-  cpu.sde = (cpu.a >> 6) & 1;               /* D6 SDE */
-  if (cpu.a & 0x20) cpu.pend.i75 = false;   /* D5 R7.5: reset the 7.5 latch */
-  if (cpu.a & 0x10) cpu.im = (cpu.a >> 1) & 0x07;  /* D4 MSE, masks in D3..D1 */
+  cpu.sde = (cpu.a >> 6) & 1;               /* D6 SDE: enable serial output */
+  if (cpu.sde) cpu.sod = (cpu.a >> 7) & 1; /* D7 SOD: latch only if enabled */
+  if (cpu.a & 0x10) cpu.pend.i75 = false;  /* D4 resets the RST 7.5 latch */
+  if (cpu.a & 0x08) cpu.im = cpu.a & 0x07; /* D3 MSE, masks in D2..D0 */
+  /* D5 unused; a zero enable leaves the corresponding state unchanged. */
 }
 
 /* ---------- instruction execution ---------------------------------------
@@ -1760,11 +1761,47 @@ function runSelfTest() {
   });
   chk('SIM masks RST 7.5, RIM reports it', function () {
     resetCPU(); cpu.sp = 0x2400;
-    cpu.a = 0x18;                             /* MSE + M7.5 */
-    mem[0x2000] = 0x30; cpu.pc = 0x2000; step();
+    cpu.a = 0x0C;                             /* D3 MSE + D2 M7.5 */
     cpu.pend.i75 = true;
+    mem[0x2000] = 0x30; cpu.pc = 0x2000; step();
     mem[0x2001] = 0x20; step();               /* RIM */
-    return eq(cpu.a & 0x07, 0x04, 'mask bits') || eq((cpu.a >> 6) & 1, 1, 'I7.5 pending');
+    return eq(cpu.a, 0x44, 'RIM');
+  });
+  chk('SIM D4 resets only RST 7.5, without changing masks', function () {
+    resetCPU(); cpu.im = 0x05;
+    cpu.pend.i75 = true; cpu.pend.i65 = true; cpu.pend.i55 = true;
+    cpu.a = 0x10;
+    mem[0x2000] = 0x30; mem[0x2001] = 0x20; cpu.pc = 0x2000;
+    step(); step();
+    return eq(cpu.a, 0x35, 'RIM');
+  });
+  chk('SIM ignores D5 and D2..D0 without MSE', function () {
+    resetCPU(); cpu.im = 0x02; cpu.pend.i75 = true; cpu.sod = 1;
+    cpu.a = 0x27;
+    mem[0x2000] = 0x30; mem[0x2001] = 0x20; cpu.pc = 0x2000;
+    step(); step();
+    return eq(cpu.a, 0x42, 'RIM') || eq(cpu.sod, 1, 'SOD');
+  });
+  chk('SIM serial data requires D6; otherwise SOD holds', function () {
+    resetCPU(); cpu.im = 0x05;
+    mem[0x2000] = mem[0x2001] = mem[0x2002] = mem[0x2003] = 0x30;
+    cpu.pc = 0x2000;
+    cpu.a = 0x80; step(); const heldLow = cpu.sod;
+    cpu.a = 0xC0; step(); const latchedHigh = cpu.sod;
+    cpu.a = 0x00; step(); const heldHigh = cpu.sod;
+    cpu.a = 0x40; step();
+    return eq(heldLow, 0, 'disabled SOD low')
+      || eq(latchedHigh, 1, 'enabled SOD high')
+      || eq(heldHigh, 1, 'disabled SOD high')
+      || eq(cpu.sod, 0, 'enabled SOD low')
+      || eq(cpu.im, 0x05, 'unchanged masks');
+  });
+  chk('SIM 1CH sets mask and resets the RST 7.5 latch', function () {
+    resetCPU(); cpu.pend.i75 = true;
+    cpu.a = 0x1C;
+    mem[0x2000] = 0x30; mem[0x2001] = 0x20; cpu.pc = 0x2000;
+    step(); step();
+    return eq(cpu.a, 0x04, 'RIM');
   });
   chk('INX SP wraps 16-bit', function () {
     resetCPU(); cpu.sp = 0xFFFF;
